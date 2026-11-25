@@ -1,0 +1,44 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="work-location"
+run/main_scene="uid://8dsfpc7okqn0"
+config/features=PackedStringArray("4.5", "Mobile")
+config/icon="res://icon.svg"
+
+[audio]
+
+driver/enable_input=true
+
+[rendering]
+
+renderer/rendering_method="mobile"
+
+[shader_globals]
+
+sonar_origem={
+"type": "vec3",
+"value": Vector3(0, 0, 0)
+}
+sonar_intensidade={
+"type": "float",
+"value": 0.0
+}
+sonar_raio={
+"type": "float",
+"value": 0.0
+}
+
+[xr]
+
+openxr/enabled=true
+shaders/enabled=true
