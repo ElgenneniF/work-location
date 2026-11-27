@@ -3,6 +3,7 @@ extends Node3D
 var xr_interface: XRInterface
 
 func _ready() -> void:
+	
 	xr_interface = XRServer.find_interface("OpenXR")
 	if xr_interface and xr_interface.is_initialized():
 		print("OpenXR iniciado com sucesso!")
@@ -17,3 +18,8 @@ func _ready() -> void:
 		
 		if player and player.has_method("ativar_modo_pc"):
 			player.ativar_modo_pc()
+	
+	for no: Node in get_tree().current_scene.find_children("*", "MeshInstance3D", true, false):
+		var mi: MeshInstance3D = no as MeshInstance3D
+		if mi.mesh == null or mi.mesh.get_surface_count() == 0:
+			print("MALHA VAZIA ENCONTRADA EM: ", mi.get_path(), " | Recurso: ", mi.mesh)

@@ -1,18 +1,21 @@
-[gd_scene load_steps=17 format=4 uid="uid://8dsfpc7okqn0"]
+[gd_scene load_steps=24 format=4 uid="uid://8dsfpc7okqn0"]
 
 [ext_resource type="PackedScene" uid="uid://io0dg3v6t5fj" path="res://scenes/player.tscn" id="1_3j82l"]
 [ext_resource type="Script" uid="uid://dsonqgfy2g61x" path="res://scripts/escritorio.gd" id="1_y4jg1"]
-[ext_resource type="Shader" uid="uid://fodv7kunauxx" path="res://shaders/ecolocalizacao.gdshader" id="2_62ngd"]
+[ext_resource type="Shader" uid="uid://5qg7ksgtfovo" path="res://shaders/chao-parede.gdshader" id="2_62ngd"]
 [ext_resource type="Script" uid="uid://biqv25j3o5nxy" path="res://scripts/gerenciador_sonar.gd" id="3_kpsi3"]
 
 [sub_resource type="Environment" id="Environment_3kkd5"]
 background_mode = 1
 ambient_light_source = 1
 
-[sub_resource type="BoxMesh" id="BoxMesh_g08l6"]
-size = Vector3(50, 0.5, 50)
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_62ngd"]
+points = PackedVector3Array(-25, -0.5, -25, -25, 0.5, -25, 25, -0.5, -25, -25, -0.5, 25, -25, 0.5, 25, 25, 0.5, -25, 25, -0.5, 25, 25, 0.5, 25)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_y4jg1"]
+[sub_resource type="BoxMesh" id="BoxMesh_g08l6"]
+size = Vector3(50, 1, 50)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_62ngd"]
 render_priority = 0
 shader = ExtResource("2_62ngd")
 shader_parameter/sonar_pos_raio = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
@@ -21,23 +24,46 @@ shader_parameter/cor_onda = Color(1, 1, 1, 1)
 shader_parameter/multiplicador_rastro = 2.2
 shader_parameter/escala_grade = 0.5
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_p7by7"]
-size = Vector3(50, 1, 50)
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_72q2y"]
+points = PackedVector3Array(-0.5, -7.5, -25, 0.5, -7.5, -25, -0.5, -7.5, 25, -0.5, 7.499999, -25, 0.5, 7.499999, -25, 0.5, -7.5, 25, -0.5, 7.499999, 25, 0.5, 7.499999, 25)
 
-[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_y4jg1"]
+[sub_resource type="BoxMesh" id="BoxMesh_4ib1c"]
+size = Vector3(1, 15, 50)
 
-[sub_resource type="BoxMesh" id="BoxMesh_y4jg1"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_72q2y"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h2uth"]
 render_priority = 0
 shader = ExtResource("2_62ngd")
 shader_parameter/sonar_pos_raio = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/sonar_dados = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/cor_onda = Color(0.7441744, 0.74390006, 0, 1)
+shader_parameter/cor_onda = Color(1, 1, 1, 1)
 shader_parameter/multiplicador_rastro = 2.2
-shader_parameter/escala_grade = 0.0
+shader_parameter/escala_grade = 2.0
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_kpsi3"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_a1orh"]
+render_priority = 0
+shader = ExtResource("2_62ngd")
+shader_parameter/sonar_pos_raio = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/sonar_dados = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/cor_onda = Color(1, 1, 1, 1)
+shader_parameter/multiplicador_rastro = 2.2
+shader_parameter/escala_grade = 2.0
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_4ib1c"]
+points = PackedVector3Array(25, 7.499999, 0.5, 25, 7.499999, -0.5, -25, 7.499999, 0.5, 25, -7.5, 0.5, 25, -7.5, -0.5, -25, 7.499999, -0.5, -25, -7.5, 0.5, -25, -7.5, -0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_uaqpe"]
+size = Vector3(50, 15, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_uaqpe"]
+render_priority = 0
+shader = ExtResource("2_62ngd")
+shader_parameter/sonar_pos_raio = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/sonar_dados = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/cor_onda = Color(1, 1, 1, 1)
+shader_parameter/multiplicador_rastro = 2.2
+shader_parameter/escala_grade = 2.0
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_y4jg1"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_62ngd"]
 
@@ -52,6 +78,19 @@ shader_parameter/escala_grade = 2.0
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_72q2y"]
 
+[sub_resource type="BoxMesh" id="BoxMesh_y4jg1"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_72q2y"]
+render_priority = 0
+shader = ExtResource("2_62ngd")
+shader_parameter/sonar_pos_raio = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/sonar_dados = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/cor_onda = Color(0.7441744, 0.74390006, 0, 1)
+shader_parameter/multiplicador_rastro = 2.2
+shader_parameter/escala_grade = 0.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kpsi3"]
+
 [sub_resource type="AudioStreamMicrophone" id="AudioStreamMicrophone_62ngd"]
 
 [node name="Escritorio" type="Node3D"]
@@ -60,20 +99,80 @@ script = ExtResource("1_y4jg1")
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_3kkd5")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="."]
+[node name="Escritorio" type="StaticBody3D" parent="."]
 
-[node name="Chao" type="MeshInstance3D" parent="StaticBody3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08838463, 0.15448046, -0.17879677)
+[node name="Chao" type="CollisionShape3D" parent="Escritorio"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.088, 0, -0.179)
+shape = SubResource("ConvexPolygonShape3D_62ngd")
+
+[node name="Chao2" type="MeshInstance3D" parent="Escritorio/Chao"]
 mesh = SubResource("BoxMesh_g08l6")
-skeleton = NodePath("../..")
-surface_material_override/0 = SubResource("ShaderMaterial_y4jg1")
+skeleton = NodePath("../../..")
+surface_material_override/0 = SubResource("ShaderMaterial_62ngd")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.14393425, 0)
-shape = SubResource("BoxShape3D_p7by7")
+[node name="Teto" type="CollisionShape3D" parent="Escritorio"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.088, 15, -0.179)
+shape = SubResource("ConvexPolygonShape3D_62ngd")
+
+[node name="Chao2" type="MeshInstance3D" parent="Escritorio/Teto"]
+mesh = SubResource("BoxMesh_g08l6")
+skeleton = NodePath("../../..")
+surface_material_override/0 = SubResource("ShaderMaterial_62ngd")
+
+[node name="Parede-N" type="CollisionShape3D" parent="Escritorio"]
+transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 1, 25.5, 7, 0)
+shape = SubResource("ConvexPolygonShape3D_72q2y")
+debug_fill = false
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Escritorio/Parede-N"]
+mesh = SubResource("BoxMesh_4ib1c")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("ShaderMaterial_h2uth")
+
+[node name="Parede-S" type="CollisionShape3D" parent="Escritorio"]
+transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 1, -25, 7.5, 0)
+shape = SubResource("ConvexPolygonShape3D_72q2y")
+debug_fill = false
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Escritorio/Parede-S"]
+mesh = SubResource("BoxMesh_4ib1c")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("ShaderMaterial_a1orh")
+
+[node name="Parede-O" type="CollisionShape3D" parent="Escritorio"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.5, 25)
+shape = SubResource("ConvexPolygonShape3D_4ib1c")
+debug_fill = false
+
+[node name="Parede-O" type="MeshInstance3D" parent="Escritorio/Parede-O"]
+mesh = SubResource("BoxMesh_uaqpe")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("ShaderMaterial_uaqpe")
+
+[node name="Parede-L" type="CollisionShape3D" parent="Escritorio"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.5, -25)
+shape = SubResource("ConvexPolygonShape3D_4ib1c")
+debug_fill = false
+
+[node name="Parede-L" type="MeshInstance3D" parent="Escritorio/Parede-L"]
+mesh = SubResource("BoxMesh_uaqpe")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("ShaderMaterial_uaqpe")
 
 [node name="Player" parent="." instance=ExtResource("1_3j82l")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+
+[node name="RigidBody3D2" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.079239, 3.9246156, -7.900404)
+physics_material_override = SubResource("PhysicsMaterial_y4jg1")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D2"]
+mesh = SubResource("CylinderMesh_62ngd")
+skeleton = NodePath("../../RigidBody3D2")
+surface_material_override/0 = SubResource("ShaderMaterial_4ib1c")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D2"]
+shape = SubResource("CylinderShape3D_72q2y")
 
 [node name="RigidBody3D" type="RigidBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.512672, 1.9623078, 0)
@@ -86,25 +185,15 @@ surface_material_override/0 = SubResource("ShaderMaterial_72q2y")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D"]
 shape = SubResource("BoxShape3D_kpsi3")
 
-[node name="RigidBody3D" type="RigidBody3D" parent="RigidBody3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.591911, 1.9623078, -7.900404)
-physics_material_override = SubResource("PhysicsMaterial_y4jg1")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D/RigidBody3D"]
-mesh = SubResource("CylinderMesh_62ngd")
-surface_material_override/0 = SubResource("ShaderMaterial_4ib1c")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D/RigidBody3D"]
-shape = SubResource("CylinderShape3D_72q2y")
-
 [node name="GerenciadorSonar" type="Node" parent="." node_paths=PackedStringArray("player_referencia")]
 script = ExtResource("3_kpsi3")
 alcance_minimo = 5.0
 alcance_maximo = 15.0
-limiar_microfone = 0.05
+duracao_grave = 3.0
+duracao_agudo = 1.7
+limiar_microfone = 0.004999999999999999
 player_referencia = NodePath("../Player")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="GerenciadorSonar"]
 stream = SubResource("AudioStreamMicrophone_62ngd")
-autoplay = true
 bus = &"Microfone"

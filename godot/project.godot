@@ -22,6 +22,9 @@ driver/enable_input=true
 [rendering]
 
 renderer/rendering_method="mobile"
+textures/vram_compression/import_etc2_astc=true
+anti_aliasing/quality/msaa_3d=1
+vrs/mode=2
 
 [shader_globals]
 
@@ -41,4 +44,7 @@ sonar_raio={
 [xr]
 
 openxr/enabled=true
+openxr/foveation_level=3
+openxr/foveation_dynamic=true
 shaders/enabled=true
+openxr/extensions/meta/color_space/starting_color_space=3

@@ -1,9 +1,12 @@
 extends CharacterBody3D
 
 @export var velocidade: float = 10.0
+@export var velocidade_vr: float = 2.5
+@export var angulo_giro_vr: float = 30.0
 @export var sensibilidade_mouse: float = 0.002
 
 var modo_pc: bool = false
+var pode_girar_vr: bool = true
 
 @onready var camera: XRCamera3D = $XROrigin3D/XRCamera3D
 @onready var mao_esquerda: XRController3D = $XROrigin3D/MaoEsquerda
@@ -52,6 +55,34 @@ func _physics_process(delta: float) -> void:
 		else:
 			velocity.x = move_toward(velocity.x, 0, velocidade)
 			velocity.z = move_toward(velocity.z, 0, velocidade)
+	else:
+		# MODO VR: Analógico esquerdo movimenta na direção em que a câmera olha
+		if mao_esquerda and camera:
+			var stick_esq: Vector2 = mao_esquerda.get_vector2("primary")
+			if stick_esq.length() > 0.25:
+				var frente: Vector3 = -camera.global_basis.z
+				frente.y = 0.0
+				frente = frente.normalized()
+				
+				var direita: Vector3 = camera.global_basis.x
+				direita.y = 0.0
+				direita = direita.normalized()
+				
+				var direcao_vr: Vector3 = (frente * stick_esq.y + direita * stick_esq.x).normalized()
+				velocity.x = direcao_vr.x * velocidade_vr
+				velocity.z = direcao_vr.z * velocidade_vr
+			else:
+				velocity.x = move_toward(velocity.x, 0.0, velocidade_vr)
+				velocity.z = move_toward(velocity.z, 0.0, velocidade_vr)
+
+		# MODO VR: Analógico direito gira o corpo em passos de 30 graus (Snap Turn)
+		if mao_direita:
+			var stick_dir: Vector2 = mao_direita.get_vector2("primary")
+			if abs(stick_dir.x) > 0.6 and pode_girar_vr:
+				rotate_y(deg_to_rad(-sign(stick_dir.x) * angulo_giro_vr))
+				pode_girar_vr = false
+			elif abs(stick_dir.x) < 0.3:
+				pode_girar_vr = true
 
 	# Executa o movimento respeitando paredes, rampas e o chão
 	move_and_slide()

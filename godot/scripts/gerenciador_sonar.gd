@@ -13,8 +13,8 @@ const MAX_ONDAS: int = 8
 @export var espessura_agudo: float = 0.10
 
 @export_group("Microfone e Referências")
-@export_range(0.0005, 0.1, 0.0005) var limiar_microfone: float = 0.004
-@export var sensibilidade_volume: float = 180.0
+@export_range(0.0005, 0.1, 0.0005) var limiar_microfone: float = 0.002
+@export var sensibilidade_volume: float = 300.0
 @export var intervalo_entre_pulsos: float = 0.18
 @export var player_referencia: Node3D
 @export var mic_player: AudioStreamPlayer
@@ -28,6 +28,7 @@ var velocidades: PackedFloat32Array = PackedFloat32Array()
 
 var tempo_desde_ultimo_pulso: float = 0.0
 var precisa_atualizar_shader: bool = false
+var tempo_debug: float = 0.0
 
 var analisador_espectro: AudioEffectSpectrumAnalyzerInstance
 var materiais_sonar: Array[ShaderMaterial] = []
@@ -51,12 +52,46 @@ func _ready() -> void:
 		mic_player = find_child("AudioStreamPlayer", true, false)
 	
 	_coletar_materiais(get_tree().current_scene)
+	print("[DEBUG SONAR] Materiais com shader encontrados: ", materiais_sonar.size())
 	_enviar_arrays_para_shader()
-	_selecionar_microfone_seguro()
 	
 	var bus_idx: int = AudioServer.get_bus_index("Microfone")
 	if bus_idx != -1:
 		analisador_espectro = AudioServer.get_bus_effect_instance(bus_idx, 0) as AudioEffectSpectrumAnalyzerInstance
+	
+	_iniciar_microfone_com_permissao()
+
+func _iniciar_microfone_com_permissao() -> void:
+	if OS.get_name() == "Android":
+		var permissoes: PackedStringArray = OS.get_granted_permissions()
+		if not permissoes.has("android.permission.RECORD_AUDIO"):
+			OS.request_permissions()
+			if not get_tree().on_request_permissions_result.is_connected(_on_permissao_resultado):
+				get_tree().on_request_permissions_result.connect(_on_permissao_resultado, CONNECT_ONE_SHOT)
+			return
+	
+	call_deferred("_ativar_stream_microfone")
+
+func _on_permissao_resultado(_permissao: String, concedida: bool) -> void:
+	if concedida:
+		call_deferred("_ativar_stream_microfone")
+
+func _ativar_stream_microfone() -> void:
+	if OS.get_name() == "Android":
+		AudioServer.input_device = "Default"
+	else:
+		_selecionar_microfone_seguro()
+	
+	if not mic_player:
+		print("[DEBUG MIC] ERRO: mic_player está nulo!")
+		return
+	
+	if not mic_player.stream is AudioStreamMicrophone:
+		mic_player.stream = AudioStreamMicrophone.new()
+	
+	if not mic_player.playing:
+		mic_player.play()
+	print("[DEBUG MIC] Microfone ativo. Tocando: ", mic_player.playing)
 
 func _selecionar_microfone_seguro() -> void:
 	var dispositivos: PackedStringArray = AudioServer.get_input_device_list()
@@ -77,9 +112,6 @@ func _selecionar_microfone_seguro() -> void:
 	
 	if AudioServer.input_device != escolhido:
 		AudioServer.input_device = escolhido
-	
-	if mic_player and not mic_player.playing:
-		mic_player.play()
 
 func _coletar_materiais(no: Node) -> void:
 	if no is MeshInstance3D:
@@ -106,10 +138,8 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed:
 		var origem: Vector3 = player_referencia.global_position if player_referencia else Vector3.ZERO
 		if event.button_index == MOUSE_BUTTON_LEFT:
-			# Clique esquerdo: agudo (fino, rápido e muito breve)
 			emitir_pulso_sonoro(origem, 0.85, 1.0)
 		elif event.button_index == MOUSE_BUTTON_RIGHT:
-			# Clique direito: grave (grosso, mais cadenciado e curto)
 			emitir_pulso_sonoro(origem, 0.85, 0.0)
 
 ## nivel_volume: 0.0 a 1.0 | tom_agudo: 0.0 (grave) a 1.0 (agudo)
@@ -146,11 +176,17 @@ func emitir_pulso_sonoro(origem: Vector3, nivel_volume: float, tom_agudo: float 
 
 func _process(delta: float) -> void:
 	tempo_desde_ultimo_pulso += delta
+	tempo_debug += delta
 	
+	# 1. Captura do microfone e disparo de novos pulsos
 	if analisador_espectro and player_referencia:
 		var grave: float = analisador_espectro.get_magnitude_for_frequency_range(85.0, 420.0).length()
 		var agudo: float = analisador_espectro.get_magnitude_for_frequency_range(950.0, 4800.0).length() * 2.2
 		var energia_total: float = grave + agudo
+		
+		if tempo_debug >= 0.5:
+			tempo_debug = 0.0
+			print("[DEBUG MIC] Energia: ", snappedf(energia_total, 0.0001), " | Limiar: ", limiar_microfone)
 		
 		if energia_total > limiar_microfone and tempo_desde_ultimo_pulso >= intervalo_entre_pulsos:
 			var nivel_volume: float = clamp((energia_total - limiar_microfone) * sensibilidade_volume, 0.0, 1.0)
@@ -158,27 +194,25 @@ func _process(delta: float) -> void:
 			
 			var origem_voz: Vector3 = player_referencia.global_position + Vector3(0, 1.6, 0)
 			emitir_pulso_sonoro(origem_voz, nivel_volume, tom_agudo)
-
+	
+	# 2. Expansão das ondas ativas e envio para o shader
 	var alguma_onda_ativa: bool = false
-	
 	for i: int in range(MAX_ONDAS):
-		var pos_r: Vector4 = shader_pos_raio[i]
-		var dados: Vector4 = shader_dados[i]
-		
-		if dados.x > 0.0:
-			pos_r.w += velocidades[i] * delta
-			var progresso: float = clamp(pos_r.w / max(alcances[i], 0.01), 0.0, 1.0)
+		if shader_dados[i].x > 0.0:
+			alguma_onda_ativa = true
+			var novo_raio: float = shader_pos_raio[i].w + velocidades[i] * delta
+			var alcance_max: float = max(alcances[i], 0.01)
 			
-			if progresso >= 1.0:
-				dados.x = 0.0
+			if novo_raio >= alcance_max:
+				shader_pos_raio[i].w = 0.0
+				shader_dados[i].x = 0.0
 			else:
-				# Curva quadrática faz a onda apagar mais rápido no final sem rastro fantasma
-				dados.x = pow(1.0 - progresso, 1.6) * intensidades_iniciais[i]
-				alguma_onda_ativa = true
+				shader_pos_raio[i].w = novo_raio
+				var progresso: float = novo_raio / alcance_max
+				shader_dados[i].x = intensidades_iniciais[i] * (1.0 - progresso)
 			
-			shader_pos_raio[i] = pos_r
-			shader_dados[i] = dados
+			precisa_atualizar_shader = true
 	
-	if alguma_onda_ativa or precisa_atualizar_shader:
+	if precisa_atualizar_shader:
 		_enviar_arrays_para_shader()
-		precisa_atualizar_shader = alguma_onda_ativa
+		precisa_atualizar_shader = alguma_onda_ativa	

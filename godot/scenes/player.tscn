@@ -1,38 +1,44 @@
-[gd_scene load_steps=8 format=4 uid="uid://io0dg3v6t5fj"]
+[gd_scene load_steps=11 format=4 uid="uid://io0dg3v6t5fj"]
 
 [ext_resource type="Script" uid="uid://7j388gfpby58" path="res://scripts/player.gd" id="1_3vyb7"]
 [ext_resource type="Shader" uid="uid://fodv7kunauxx" path="res://shaders/ecolocalizacao.gdshader" id="2_g2els"]
+[ext_resource type="Script" uid="uid://dyxpytweij7wp" path="res://scripts/controle_mao.gd" id="2_qhqgy"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3vyb7"]
 radius = 0.38
 height = 1.7
 
-[sub_resource type="BoxMesh" id="BoxMesh_3vyb7"]
-size = Vector3(0.2, 0.2, 0.2)
+[sub_resource type="SphereMesh" id="SphereMesh_g2els"]
+radius = 0.1
+height = 0.2
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_qhqgy"]
 render_priority = 0
 shader = ExtResource("2_g2els")
 shader_parameter/sonar_pos_raio = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/sonar_intensidades = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/sonar_dados = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/cor_onda = Color(1, 1, 1, 1)
-shader_parameter/espessura_borda = 0.30000001262006
-shader_parameter/tamanho_rastro = 1.00000002375
+shader_parameter/multiplicador_rastro = 2.2
 shader_parameter/escala_grade = 0.0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_qhqgy"]
+radius = 0.15
+
+[sub_resource type="SphereMesh" id="SphereMesh_qhqgy"]
+radius = 0.1
+height = 0.2
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_dqkch"]
 render_priority = 0
 shader = ExtResource("2_g2els")
 shader_parameter/sonar_pos_raio = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/sonar_intensidades = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/sonar_dados = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/cor_onda = Color(1, 1, 1, 1)
-shader_parameter/espessura_borda = 0.30000001262006
-shader_parameter/tamanho_rastro = 1.00000002375
-shader_parameter/escala_grade = 0.0
+shader_parameter/multiplicador_rastro = 2.2
+shader_parameter/escala_grade = 2.0
 
-[sub_resource type="BoxMesh" id="BoxMesh_g2els"]
-material = SubResource("ShaderMaterial_dqkch")
-size = Vector3(0.2, 0.2, 0.2)
+[sub_resource type="SphereShape3D" id="SphereShape3D_dqkch"]
+radius = 0.15
 
 [node name="Player" type="CharacterBody3D"]
 script = ExtResource("1_3vyb7")
@@ -43,22 +49,34 @@ shape = SubResource("CapsuleShape3D_3vyb7")
 debug_color = Color(0.9098039, 0.09411765, 0.69803923, 1)
 
 [node name="XROrigin3D" type="XROrigin3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.50276875, -0.49343657)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
 
 [node name="MaoDireita" type="XRController3D" parent="XROrigin3D"]
 tracker = &"right_hand"
+script = ExtResource("2_qhqgy")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="XROrigin3D/MaoDireita"]
-mesh = SubResource("BoxMesh_3vyb7")
+mesh = SubResource("SphereMesh_g2els")
 surface_material_override/0 = SubResource("ShaderMaterial_qhqgy")
+
+[node name="Area3D" type="Area3D" parent="XROrigin3D/MaoDireita"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="XROrigin3D/MaoDireita/Area3D"]
+shape = SubResource("SphereShape3D_qhqgy")
 
 [node name="MaoEsquerda" type="XRController3D" parent="XROrigin3D"]
 tracker = &"left_hand"
+script = ExtResource("2_qhqgy")
+eh_mao_direita = false
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="XROrigin3D/MaoEsquerda"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4178964, 0, 0)
-mesh = SubResource("BoxMesh_g2els")
+mesh = SubResource("SphereMesh_qhqgy")
+surface_material_override/0 = SubResource("ShaderMaterial_dqkch")
+
+[node name="Area3D" type="Area3D" parent="XROrigin3D/MaoEsquerda"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="XROrigin3D/MaoEsquerda/Area3D"]
+shape = SubResource("SphereShape3D_dqkch")
 
 [node name="XRCamera3D" type="XRCamera3D" parent="XROrigin3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0.04375121)
 current = true
