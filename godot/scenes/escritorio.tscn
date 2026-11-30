@@ -1,16 +1,19 @@
-[gd_scene load_steps=24 format=4 uid="uid://8dsfpc7okqn0"]
+[gd_scene load_steps=30 format=4 uid="uid://8dsfpc7okqn0"]
 
 [ext_resource type="PackedScene" uid="uid://io0dg3v6t5fj" path="res://scenes/player.tscn" id="1_3j82l"]
 [ext_resource type="Script" uid="uid://dsonqgfy2g61x" path="res://scripts/escritorio.gd" id="1_y4jg1"]
 [ext_resource type="Shader" uid="uid://5qg7ksgtfovo" path="res://shaders/chao-parede.gdshader" id="2_62ngd"]
 [ext_resource type="Script" uid="uid://biqv25j3o5nxy" path="res://scripts/gerenciador_sonar.gd" id="3_kpsi3"]
+[ext_resource type="Shader" uid="uid://fodv7kunauxx" path="res://shaders/ecolocalizacao.gdshader" id="5_4ib1c"]
+[ext_resource type="Script" uid="uid://bh28hww8sbyxe" path="res://scripts/objeto_fisico_sonar.gd" id="5_h2uth"]
+[ext_resource type="AudioStream" uid="uid://bam0kmf8oyqgn" path="res://assets/sounds/ribhavagrawal-hit-by-a-wood-230542.mp3" id="6_h2uth"]
 
 [sub_resource type="Environment" id="Environment_3kkd5"]
 background_mode = 1
 ambient_light_source = 1
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_62ngd"]
-points = PackedVector3Array(-25, -0.5, -25, -25, 0.5, -25, 25, -0.5, -25, -25, -0.5, 25, -25, 0.5, 25, 25, 0.5, -25, 25, -0.5, 25, 25, 0.5, 25)
+points = PackedVector3Array(-25, -5, -25, -25, 0.5, -25, 25, -5, -25, -25, -5, 25, -25, 0.5, 25, 25, 0.5, -25, 25, -5, 25, 25, 0.5, 25)
 
 [sub_resource type="BoxMesh" id="BoxMesh_g08l6"]
 size = Vector3(50, 1, 50)
@@ -93,6 +96,22 @@ shader_parameter/escala_grade = 0.0
 
 [sub_resource type="AudioStreamMicrophone" id="AudioStreamMicrophone_62ngd"]
 
+[sub_resource type="SphereMesh" id="SphereMesh_a1orh"]
+radius = 0.2
+height = 0.4
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ygafa"]
+render_priority = 0
+shader = ExtResource("5_4ib1c")
+shader_parameter/sonar_pos_raio = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/sonar_dados = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/cor_onda = Color(0.1, 0.85, 1, 1)
+shader_parameter/multiplicador_rastro = 2.2
+shader_parameter/escala_grade = 2.0
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ugdxd"]
+points = PackedVector3Array(-0.03645677, -0.19565594, 0.018509217, 0.036877938, 0.19556469, 0.018500678, 0.036885343, 0.19560418, -0.018104397, -0.19548908, 0.036662966, -0.018112341, 0.0549565, -0.03649163, -0.18847355, 0.109662406, -0.03040411, 0.16437456, 0.19589728, -0.030534599, -0.024243018, -0.10321194, 0.012154902, 0.17048293, -0.10309531, 0.01819276, -0.1698909, -0.13886383, -0.13300274, -0.054198176, 0.08506045, -0.17583664, -0.04223024, 0.0846168, 0.108562894, -0.14456314, -0.10884035, 0.16354153, -0.036121488, 0.12666717, 0.12043056, 0.09655953, -0.04837185, 0.12749632, 0.14591551, -0.10841807, -0.102569014, 0.1329386, 0.08463091, -0.14478731, 0.108781025, -0.030155184, -0.13355516, -0.14552766, 0.15776545, 0.11511771, -0.0422098, -0.017971927, 0.12134885, -0.15756874, 0.0308315, -0.0183482, 0.19627239, 0.1520087, -0.024274174, -0.12729649, -0.16290817, 0.07854478, 0.08476338, -0.18183947, -0.04855146, 0.06692498, 0.1829265, -0.012135972, 0.07935095, 0.15805061, -0.121411845, -0.011933589, 0.09664829, -0.12058871, -0.12643327, -0.011934059, -0.12141655, 0.15805672, -0.16945739, -0.05451511, -0.09068383, -0.14477573, 0.08456285, -0.10855072, 0.05475784, 0.10915369, 0.15787067, -0.07845567, 0.17546844, 0.054633494)
+
 [node name="Escritorio" type="Node3D"]
 script = ExtResource("1_y4jg1")
 
@@ -164,6 +183,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 
 [node name="RigidBody3D2" type="RigidBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.079239, 3.9246156, -7.900404)
+collision_layer = 4
 physics_material_override = SubResource("PhysicsMaterial_y4jg1")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D2"]
@@ -176,6 +196,7 @@ shape = SubResource("CylinderShape3D_72q2y")
 
 [node name="RigidBody3D" type="RigidBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.512672, 1.9623078, 0)
+collision_layer = 4
 physics_material_override = SubResource("PhysicsMaterial_y4jg1")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D"]
@@ -185,15 +206,33 @@ surface_material_override/0 = SubResource("ShaderMaterial_72q2y")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D"]
 shape = SubResource("BoxShape3D_kpsi3")
 
-[node name="GerenciadorSonar" type="Node" parent="." node_paths=PackedStringArray("player_referencia")]
+[node name="GerenciadorSonar" type="Node" parent="." node_paths=PackedStringArray("player_referencia", "camera_vr") groups=["gerenciador_sonar"]]
 script = ExtResource("3_kpsi3")
 alcance_minimo = 5.0
-alcance_maximo = 15.0
+alcance_maximo = 20.0
 duracao_grave = 3.0
 duracao_agudo = 1.7
-limiar_microfone = 0.004999999999999999
+limiar_microfone = 0.00499999999999999
 player_referencia = NodePath("../Player")
+distancia_passo = 5.0
+volume_passo = 0.5
+camera_vr = NodePath("../Player")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="GerenciadorSonar"]
 stream = SubResource("AudioStreamMicrophone_62ngd")
 bus = &"Microfone"
+
+[node name="RigidBody3D3" type="RigidBody3D" parent="." node_paths=PackedStringArray("som_impacto")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07139921, 5.7057586, -6.226099)
+script = ExtResource("5_h2uth")
+som_impacto = NodePath("AudioStreamPlayer3D")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D3"]
+mesh = SubResource("SphereMesh_a1orh")
+surface_material_override/0 = SubResource("ShaderMaterial_ygafa")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D3"]
+shape = SubResource("ConvexPolygonShape3D_ugdxd")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="RigidBody3D3"]
+stream = ExtResource("6_h2uth")

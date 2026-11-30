@@ -5,17 +5,32 @@ extends CharacterBody3D
 @export var angulo_giro_vr: float = 30.0
 @export var sensibilidade_mouse: float = 0.002
 
+@export_group("Sincronização Corporal VR")
+@export var colisor_corpo: CollisionShape3D # Arraste o CollisionShape3D filho do Player aqui
+@export var malha_corpo: Node3D             # Opcional: arraste a malha visual do corpo/avatar aqui
+@export var altura_padrao_pc: float = 1.70
+
 var modo_pc: bool = false
 var pode_girar_vr: bool = true
+var altura_calibrada: float = 1.70
 
+@onready var xr_origin: XROrigin3D = $XROrigin3D
 @onready var camera: XRCamera3D = $XROrigin3D/XRCamera3D
 @onready var mao_esquerda: XRController3D = $XROrigin3D/MaoEsquerda
 @onready var mao_direita: XRController3D = $XROrigin3D/MaoDireita
 
+func _ready() -> void:
+	if not colisor_corpo:
+		colisor_corpo = get_node_or_null("CollisionShape3D")
+	
+	# Garante que o rastreamento do Quest 3S use o chão físico real
+	if XRServer.primary_interface and XRServer.primary_interface.is_initialized():
+		XRServer.primary_interface.xr_origin = xr_origin
+
 func ativar_modo_pc() -> void:
 	modo_pc = true
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	camera.position.y = 1.7
+	camera.position = Vector3(0.0, altura_padrao_pc, 0.0)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not modo_pc:
@@ -36,12 +51,14 @@ func _process(_delta: float) -> void:
 	if not modo_pc:
 		return
 		
-	# Mantém as mãos acompanhando a visão no modo PC
 	mao_esquerda.transform = camera.transform * Transform3D(Basis(), Vector3(-0.3, -0.3, -0.5))
 	mao_direita.transform = camera.transform * Transform3D(Basis(), Vector3(0.3, -0.3, -0.5))
 
 func _physics_process(delta: float) -> void:
-	# Aplica a gravidade do projeto sempre que o jogador não estiver tocando o chão
+	# 1. Sincroniza altura e posição do corpo/colisor com a cabeça ANTES de mover
+	_sincronizar_corpo_com_cabeca()
+
+	# 2. Aplica a gravidade do projeto
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 
@@ -75,14 +92,56 @@ func _physics_process(delta: float) -> void:
 				velocity.x = move_toward(velocity.x, 0.0, velocidade_vr)
 				velocity.z = move_toward(velocity.z, 0.0, velocidade_vr)
 
-		# MODO VR: Analógico direito gira o corpo em passos de 30 graus (Snap Turn)
+		# MODO VR: Analógico direito gira o jogador exatamente em torno da cabeça (Snap Turn)
 		if mao_direita:
 			var stick_dir: Vector2 = mao_direita.get_vector2("primary")
 			if abs(stick_dir.x) > 0.6 and pode_girar_vr:
-				rotate_y(deg_to_rad(-sign(stick_dir.x) * angulo_giro_vr))
+				_girar_em_torno_da_cabeca(deg_to_rad(-sign(stick_dir.x) * angulo_giro_vr))
 				pode_girar_vr = false
 			elif abs(stick_dir.x) < 0.3:
 				pode_girar_vr = true
 
-	# Executa o movimento respeitando paredes, rampas e o chão
 	move_and_slide()
+
+func _sincronizar_corpo_com_cabeca() -> void:
+	if not camera or not colisor_corpo:
+		return
+	
+	# Mede a altura real atual da cabeça acima do chão (no PC fica em altura_padrao_pc)
+	var altura_olhos: float = altura_padrao_pc if modo_pc else clamp(camera.position.y, 0.55, 2.25)
+	var altura_total: float = altura_olhos + 0.12 # +12 cm dos olhos até o topo da cabeça
+	
+	# Ajusta a cápsula de colisão para acompanhar sua altura real (inclusive ao agachar)
+	if colisor_corpo.shape is CapsuleShape3D:
+		colisor_corpo.shape.height = altura_total
+		colisor_corpo.shape.radius = 0.22
+	
+	# Calcula um leve recuo de 8cm para trás da cabeça para o pescoço/peito ficarem alinhados ao olhar
+	var tras_local := Vector3(camera.transform.basis.z.x, 0.0, camera.transform.basis.z.z).normalized()
+	var offset_tronco: Vector3 = tras_local * 0.08
+	
+	var pos_cabeca_local: Vector3 = xr_origin.position + camera.position
+	colisor_corpo.position = Vector3(
+		pos_cabeca_local.x + offset_tronco.x,
+		altura_total * 0.5,
+		pos_cabeca_local.z + offset_tronco.z
+	)
+	
+	# Sincroniza a malha visual do corpo (se houver)
+	if malha_corpo:
+		malha_corpo.position = Vector3(colisor_corpo.position.x, 0.0, colisor_corpo.position.z)
+		malha_corpo.rotation.y = camera.rotation.y
+		var escala_y: float = altura_total / altura_calibrada
+		malha_corpo.scale = Vector3(escala_y, escala_y, escala_y)
+
+func _girar_em_torno_da_cabeca(angulo_rad: float) -> void:
+	# Guarda onde sua cabeça estava no mundo antes de girar
+	var pos_cabeca_antes: Vector3 = camera.global_position
+	
+	rotate_y(angulo_rad)
+	
+	# Compensa o deslocamento do Player para que sua cabeça continue exatamente no mesmo lugar
+	var pos_cabeca_depois: Vector3 = camera.global_position
+	var diferenca: Vector3 = pos_cabeca_antes - pos_cabeca_depois
+	diferenca.y = 0.0
+	global_position += diferenca

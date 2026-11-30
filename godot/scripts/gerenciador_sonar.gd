@@ -19,6 +19,15 @@ const MAX_ONDAS: int = 8
 @export var player_referencia: Node3D
 @export var mic_player: AudioStreamPlayer
 
+@export_group("Passos do Jogador")
+@export var passos_ativos: bool = true
+@export var distancia_passo: float = 0.75 # metros por passo
+@export var volume_passo: float = 0.35    # pulso mais suave que a voz
+@export var camera_vr: Node3D             # arraste sua XRCamera3D aqui
+
+var ultima_pos_horizontal: Vector2 = Vector2.ZERO
+var distancia_acumulada: float = 0.0
+
 var shader_pos_raio: Array[Vector4] = []
 var shader_dados: Array[Vector4] = []
 
@@ -60,6 +69,10 @@ func _ready() -> void:
 		analisador_espectro = AudioServer.get_bus_effect_instance(bus_idx, 0) as AudioEffectSpectrumAnalyzerInstance
 	
 	_iniciar_microfone_com_permissao()
+	
+	var ref_movimento: Node3D = camera_vr if camera_vr else player_referencia
+	if ref_movimento:
+		ultima_pos_horizontal = Vector2(ref_movimento.global_position.x, ref_movimento.global_position.z)
 
 func _iniciar_microfone_com_permissao() -> void:
 	if OS.get_name() == "Android":
@@ -177,6 +190,23 @@ func emitir_pulso_sonoro(origem: Vector3, nivel_volume: float, tom_agudo: float 
 func _process(delta: float) -> void:
 	tempo_desde_ultimo_pulso += delta
 	tempo_debug += delta
+	
+	if passos_ativos:
+		var ref_movimento: Node3D = camera_vr if camera_vr else player_referencia
+		if ref_movimento:
+			var pos_atual := Vector2(ref_movimento.global_position.x, ref_movimento.global_position.z)
+			var deslocamento: float = pos_atual.distance_to(ultima_pos_horizontal)
+		
+		# Ignora teletransportes maiores que 2m em um único frame
+			if deslocamento < 2.0:
+				distancia_acumulada += deslocamento
+				if distancia_acumulada >= distancia_passo:
+					distancia_acumulada = 0.0
+				# Origem no chão (Y do Player), som grave (0.15) e volume suave
+					var pos_chao := Vector3(pos_atual.x, player_referencia.global_position.y + 0.05, pos_atual.y)
+					emitir_pulso_sonoro(pos_chao, volume_passo, 0.15)
+					
+			ultima_pos_horizontal = pos_atual
 	
 	# 1. Captura do microfone e disparo de novos pulsos
 	if analisador_espectro and player_referencia:

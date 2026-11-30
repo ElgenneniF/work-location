@@ -4,9 +4,8 @@
 [ext_resource type="Shader" uid="uid://fodv7kunauxx" path="res://shaders/ecolocalizacao.gdshader" id="2_g2els"]
 [ext_resource type="Script" uid="uid://dyxpytweij7wp" path="res://scripts/controle_mao.gd" id="2_qhqgy"]
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3vyb7"]
-radius = 0.38
-height = 1.7
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qhqgy"]
+radius = 0.4
 
 [sub_resource type="SphereMesh" id="SphereMesh_g2els"]
 radius = 0.1
@@ -22,7 +21,7 @@ shader_parameter/multiplicador_rastro = 2.2
 shader_parameter/escala_grade = 0.0
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_qhqgy"]
-radius = 0.15
+radius = 0.25
 
 [sub_resource type="SphereMesh" id="SphereMesh_qhqgy"]
 radius = 0.1
@@ -38,42 +37,50 @@ shader_parameter/multiplicador_rastro = 2.2
 shader_parameter/escala_grade = 2.0
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_dqkch"]
-radius = 0.15
+radius = 0.25
 
 [node name="Player" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 5
 script = ExtResource("1_3vyb7")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
-shape = SubResource("CapsuleShape3D_3vyb7")
+shape = SubResource("CapsuleShape3D_qhqgy")
 debug_color = Color(0.9098039, 0.09411765, 0.69803923, 1)
 
 [node name="XROrigin3D" type="XROrigin3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
 
-[node name="MaoDireita" type="XRController3D" parent="XROrigin3D"]
+[node name="MaoDireita" type="XRController3D" parent="XROrigin3D" node_paths=PackedStringArray("corpo_jogador")]
 tracker = &"right_hand"
 script = ExtResource("2_qhqgy")
+corpo_jogador = NodePath("../..")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="XROrigin3D/MaoDireita"]
 mesh = SubResource("SphereMesh_g2els")
 surface_material_override/0 = SubResource("ShaderMaterial_qhqgy")
 
 [node name="Area3D" type="Area3D" parent="XROrigin3D/MaoDireita"]
+collision_layer = 0
+collision_mask = 5
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="XROrigin3D/MaoDireita/Area3D"]
 shape = SubResource("SphereShape3D_qhqgy")
 
-[node name="MaoEsquerda" type="XRController3D" parent="XROrigin3D"]
+[node name="MaoEsquerda" type="XRController3D" parent="XROrigin3D" node_paths=PackedStringArray("corpo_jogador")]
 tracker = &"left_hand"
 script = ExtResource("2_qhqgy")
 eh_mao_direita = false
+corpo_jogador = NodePath("../..")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="XROrigin3D/MaoEsquerda"]
 mesh = SubResource("SphereMesh_qhqgy")
 surface_material_override/0 = SubResource("ShaderMaterial_dqkch")
 
 [node name="Area3D" type="Area3D" parent="XROrigin3D/MaoEsquerda"]
+collision_layer = 0
+collision_mask = 5
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="XROrigin3D/MaoEsquerda/Area3D"]
 shape = SubResource("SphereShape3D_dqkch")

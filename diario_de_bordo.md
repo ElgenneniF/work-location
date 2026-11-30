@@ -5,6 +5,8 @@
 - o som vai ser uma onda e vc vai ver ela
 - vou fazer em godot
 - [link pro mood board](https://canva.link/sml4y7zkcmskkak)
+## Sem 2
+
 ### 23/11
 - Preciso descobrir como passar o projeto do pc para o godot
 - descobrir como fazer o shaders pro som funcionar e testar isso
@@ -16,4 +18,16 @@
 - na parte da noite tentei conectar o oculos com o godot, mas n consegui
 - o som acompanha som agudos e graves
 
-### 25/11
+### resumo da semana
+- consegui fazer o shaders funcionar, consegui colocar o jogo no vr e funciona offline e sem o computador. 
+- Preciso ainda ajustar o comportamento das ondas, ajustar objetos fazerem barrulho e decidir como guiar o jogador
+
+## Sem 3
+
+### 30/11
+acabei por decidir seguir um caminho de deixar o jogo mais linear, vão ser salas uma do lado da outra para chegar no lugar para religar a luz. As salas que vou fazer vão ser (vou seguir uma ideia de uma sala central com salas do lado e ao pegar um item em uma sala vc consegue liberar uma outra):
+- Escritório: lugar com a sua mesa alguns objetos interativos aqui pode ser um hub para ir para as outras salas
+- Cozinha/Sala do descanso
+- sala do chefe
+- sala da manutenção
+- banheiro 
