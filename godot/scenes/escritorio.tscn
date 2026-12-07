@@ -2,7 +2,6 @@
 
 [ext_resource type="PackedScene" uid="uid://io0dg3v6t5fj" path="res://scenes/player.tscn" id="1_3j82l"]
 [ext_resource type="Script" uid="uid://dsonqgfy2g61x" path="res://scripts/escritorio.gd" id="1_y4jg1"]
-[ext_resource type="Shader" uid="uid://5qg7ksgtfovo" path="res://shaders/chao-parede.gdshader" id="2_62ngd"]
 [ext_resource type="ArrayMesh" uid="uid://c5taqt6otl2dk" path="res://assets/models/Sem título.obj" id="3_01o3i"]
 [ext_resource type="Script" uid="uid://biqv25j3o5nxy" path="res://scripts/gerenciador_sonar.gd" id="3_kpsi3"]
 [ext_resource type="ArrayMesh" uid="uid://c13tu16r2tcoa" path="res://assets/models/manutencao/server_rack.obj" id="4_a1orh"]
@@ -32,7 +31,7 @@ size = Vector3(50, 1, 50)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_62ngd"]
 render_priority = 0
-shader = ExtResource("2_62ngd")
+shader = ExtResource("5_4ib1c")
 shader_parameter/total_ondas_ativas = 0
 shader_parameter/sonar_pos_raio = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/sonar_dados = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
@@ -40,6 +39,20 @@ shader_parameter/cor_onda = Color(1, 1, 1, 1)
 shader_parameter/largura_linha = 0.025
 shader_parameter/suavidade_borda = 1.2
 shader_parameter/multiplicador_rastro = 2.2
+shader_parameter/forca_quinas = 1.1
+shader_parameter/forca_silhueta = 0.85
+shader_parameter/preenchimento_base = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tftrl"]
+render_priority = 0
+shader = ExtResource("5_4ib1c")
+shader_parameter/total_ondas_ativas = 0
+shader_parameter/sonar_pos_raio = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/sonar_dados = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/cor_onda = Color(0.85, 0.97, 1, 1)
+shader_parameter/largura_linha = 0.025
+shader_parameter/suavidade_borda = 1.2
+shader_parameter/multiplicador_rastro = 3.0
 shader_parameter/forca_quinas = 1.1
 shader_parameter/forca_silhueta = 0.85
 shader_parameter/preenchimento_base = 0.0
@@ -52,7 +65,7 @@ size = Vector3(1, 15, 50)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_h2uth"]
 render_priority = 0
-shader = ExtResource("2_62ngd")
+shader = ExtResource("5_4ib1c")
 shader_parameter/total_ondas_ativas = 0
 shader_parameter/sonar_pos_raio = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/sonar_dados = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
@@ -66,7 +79,7 @@ shader_parameter/preenchimento_base = 0.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_a1orh"]
 render_priority = 0
-shader = ExtResource("2_62ngd")
+shader = ExtResource("5_4ib1c")
 shader_parameter/total_ondas_ativas = 0
 shader_parameter/sonar_pos_raio = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/sonar_dados = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
@@ -86,7 +99,7 @@ size = Vector3(50, 15, 1)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_uaqpe"]
 render_priority = 0
-shader = ExtResource("2_62ngd")
+shader = ExtResource("5_4ib1c")
 shader_parameter/total_ondas_ativas = 0
 shader_parameter/sonar_pos_raio = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/sonar_dados = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
@@ -218,7 +231,7 @@ shape = SubResource("ConvexPolygonShape3D_62ngd")
 [node name="Chao2" type="MeshInstance3D" parent="Escritorio/Teto"]
 mesh = SubResource("BoxMesh_g08l6")
 skeleton = NodePath("../../..")
-surface_material_override/0 = SubResource("ShaderMaterial_62ngd")
+surface_material_override/0 = SubResource("ShaderMaterial_tftrl")
 
 [node name="Parede-N" type="CollisionShape3D" parent="Escritorio"]
 transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 1, 25.5, 7, 0)
