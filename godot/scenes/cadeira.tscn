@@ -1,0 +1,45 @@
+[gd_scene load_steps=8 format=4 uid="uid://clnjltc4t2i61"]
+
+[ext_resource type="ArrayMesh" uid="uid://xpg8akdy21ni" path="res://assets/models/chefe/executive_chair.obj" id="1_pq6wc"]
+[ext_resource type="Shader" uid="uid://fodv7kunauxx" path="res://shaders/ecolocalizacao.gdshader" id="2_tf7ko"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_y4jg1"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_01o3i"]
+render_priority = 0
+shader = ExtResource("2_tf7ko")
+shader_parameter/sonar_pos_raio = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/sonar_dados = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/cor_onda = Color(1, 1, 1, 1)
+shader_parameter/multiplicador_rastro = 2.2
+shader_parameter/escala_grade = 0.0
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_pdsfl"]
+points = PackedVector3Array(0, 1, 0, 0.75, 0, 0, -0.75, 0, 0, 0, 0, 0.75, 0, 0, -0.75)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ooc2v"]
+size = Vector3(1.2, 0.5, 1.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6h38i"]
+size = Vector3(1, 2, 0.4)
+
+[node name="cadeira" type="RigidBody3D"]
+collision_layer = 4
+physics_material_override = SubResource("PhysicsMaterial_y4jg1")
+
+[node name="ExecutiveChair" type="MeshInstance3D" parent="."]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+mesh = ExtResource("1_pq6wc")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("ShaderMaterial_01o3i")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("ConvexPolygonShape3D_pdsfl")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.91623116, 0)
+shape = SubResource("BoxShape3D_ooc2v")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3008413, -0.55138826)
+shape = SubResource("BoxShape3D_6h38i")

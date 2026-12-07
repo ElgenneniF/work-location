@@ -1,14 +1,16 @@
 extends Node
 
-const MAX_ONDAS: int = 8
+const ONDAS_POR_EMISSOR: int = 8
+const MAX_EMISSORES: int = 8
+const MAX_SLOTS_TOTAIS: int = ONDAS_POR_EMISSOR * MAX_EMISSORES # 64 slots
 
-@export_group("Tamanho e Tempo (Compacto)")
+@export_group("Tamanho e Tempo (Voz e Objetos)")
 @export var alcance_minimo: float = 2.5
 @export var alcance_maximo: float = 8.5
 @export var duracao_grave: float = 1.05
 @export var duracao_agudo: float = 0.45
 
-@export_group("Espessura do Anel")
+@export_group("Espessura do Anel (Voz e Objetos)")
 @export var espessura_grave: float = 0.55
 @export var espessura_agudo: float = 0.10
 
@@ -19,14 +21,23 @@ const MAX_ONDAS: int = 8
 @export var player_referencia: Node3D
 @export var mic_player: AudioStreamPlayer
 
-@export_group("Passos do Jogador")
+@export_group("Passos do Jogador - Frequência e Áudio")
 @export var passos_ativos: bool = true
-@export var distancia_passo: float = 0.75 # metros por passo
-@export var volume_passo: float = 0.35    # pulso mais suave que a voz
-@export var camera_vr: Node3D             # arraste sua XRCamera3D aqui
+@export var distancia_passo: float = 0.95
+@export var sons_passos: Array[AudioStream] = []
+@export_range(-40.0, 6.0) var volume_audio_passo_db: float = -6.0
+@export var player_audio_passo: AudioStreamPlayer3D
+@export var camera_vr: Node3D
+
+@export_group("Passos do Jogador - Onda Visual")
+@export var raio_alcance_passo: float = 2.8
+@export var velocidade_onda_passo: float = 3.2
+@export var espessura_onda_passo: float = 0.35
+@export_range(0.1, 1.5) var brilho_onda_passo: float = 0.75
 
 var ultima_pos_horizontal: Vector2 = Vector2.ZERO
 var distancia_acumulada: float = 0.0
+var indice_passo_atual: int = 0
 
 var shader_pos_raio: Array[Vector4] = []
 var shader_dados: Array[Vector4] = []
@@ -34,6 +45,10 @@ var shader_dados: Array[Vector4] = []
 var intensidades_iniciais: PackedFloat32Array = PackedFloat32Array()
 var alcances: PackedFloat32Array = PackedFloat32Array()
 var velocidades: PackedFloat32Array = PackedFloat32Array()
+
+# Mapeia cada ID de objeto/emissor para um bloco exclusivo de 8 ondas (0..7)
+var emissores_ids: PackedInt64Array = PackedInt64Array()
+var ponteiro_anel_emissor: PackedInt32Array = PackedInt32Array()
 
 var tempo_desde_ultimo_pulso: float = 0.0
 var precisa_atualizar_shader: bool = false
@@ -43,26 +58,37 @@ var analisador_espectro: AudioEffectSpectrumAnalyzerInstance
 var materiais_sonar: Array[ShaderMaterial] = []
 
 func _ready() -> void:
-	shader_pos_raio.resize(MAX_ONDAS)
+	shader_pos_raio.resize(MAX_SLOTS_TOTAIS)
 	shader_pos_raio.fill(Vector4.ZERO)
-	shader_dados.resize(MAX_ONDAS)
+	shader_dados.resize(MAX_SLOTS_TOTAIS)
 	shader_dados.fill(Vector4.ZERO)
 	
-	intensidades_iniciais.resize(MAX_ONDAS)
+	intensidades_iniciais.resize(MAX_SLOTS_TOTAIS)
 	intensidades_iniciais.fill(0.0)
-	alcances.resize(MAX_ONDAS)
+	alcances.resize(MAX_SLOTS_TOTAIS)
 	alcances.fill(0.0)
-	velocidades.resize(MAX_ONDAS)
+	velocidades.resize(MAX_SLOTS_TOTAIS)
 	velocidades.fill(8.0)
+	
+	emissores_ids.resize(MAX_EMISSORES)
+	emissores_ids.fill(0)
+	ponteiro_anel_emissor.resize(MAX_EMISSORES)
+	ponteiro_anel_emissor.fill(0)
 	
 	if not player_referencia:
 		player_referencia = get_tree().current_scene.find_child("Player", true, false)
 	if not mic_player:
 		mic_player = find_child("AudioStreamPlayer", true, false)
 	
+	if not player_audio_passo:
+		player_audio_passo = AudioStreamPlayer3D.new()
+		player_audio_passo.name = "AudioPassos3D"
+		player_audio_passo.unit_size = 2.0
+		player_audio_passo.max_distance = 12.0
+		add_child(player_audio_passo)
+	
 	_coletar_materiais(get_tree().current_scene)
-	print("[DEBUG SONAR] Materiais com shader encontrados: ", materiais_sonar.size())
-	_enviar_arrays_para_shader()
+	_enviar_arrays_para_shader(0)
 	
 	var bus_idx: int = AudioServer.get_bus_index("Microfone")
 	if bus_idx != -1:
@@ -82,7 +108,6 @@ func _iniciar_microfone_com_permissao() -> void:
 			if not get_tree().on_request_permissions_result.is_connected(_on_permissao_resultado):
 				get_tree().on_request_permissions_result.connect(_on_permissao_resultado, CONNECT_ONE_SHOT)
 			return
-	
 	call_deferred("_ativar_stream_microfone")
 
 func _on_permissao_resultado(_permissao: String, concedida: bool) -> void:
@@ -104,7 +129,7 @@ func _ativar_stream_microfone() -> void:
 	
 	if not mic_player.playing:
 		mic_player.play()
-	print("[DEBUG MIC] Microfone ativo. Tocando: ", mic_player.playing)
+	print("[DEBUG MIC] Microfone ativo. Dispositivo: ", AudioServer.input_device, " | Tocando: ", mic_player.playing)
 
 func _selecionar_microfone_seguro() -> void:
 	var dispositivos: PackedStringArray = AudioServer.get_input_device_list()
@@ -142,8 +167,9 @@ func _coletar_materiais(no: Node) -> void:
 	for filho: Node in no.get_children():
 		_coletar_materiais(filho)
 
-func _enviar_arrays_para_shader() -> void:
+func _enviar_arrays_para_shader(limite_ativo: int) -> void:
 	for mat: ShaderMaterial in materiais_sonar:
+		mat.set_shader_parameter("total_ondas_ativas", limite_ativo)
 		mat.set_shader_parameter("sonar_pos_raio", shader_pos_raio)
 		mat.set_shader_parameter("sonar_dados", shader_dados)
 
@@ -151,24 +177,61 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed:
 		var origem: Vector3 = player_referencia.global_position if player_referencia else Vector3.ZERO
 		if event.button_index == MOUSE_BUTTON_LEFT:
-			emitir_pulso_sonoro(origem, 0.85, 1.0)
+			emitir_pulso_sonoro(origem, 0.85, 1.0, -1)
 		elif event.button_index == MOUSE_BUTTON_RIGHT:
-			emitir_pulso_sonoro(origem, 0.85, 0.0)
+			emitir_pulso_sonoro(origem, 0.85, 0.0, -1)
 
-## nivel_volume: 0.0 a 1.0 | tom_agudo: 0.0 (grave) a 1.0 (agudo)
-func emitir_pulso_sonoro(origem: Vector3, nivel_volume: float, tom_agudo: float = 0.5) -> void:
-	var indice_escolhido: int = 0
-	var menor_intensidade: float = INF
+## Encontra ou cria o bloco exclusivo de 8 ondas para este emissor
+func _obter_bloco_emissor(id_emissor: int) -> int:
+	# 1. Verifica se esse emissor já possui um bloco alocado
+	for b: int in range(MAX_EMISSORES):
+		if emissores_ids[b] == id_emissor:
+			return b
 	
-	for i: int in range(MAX_ONDAS):
-		var intensidade_atual: float = shader_dados[i].x
-		if intensidade_atual <= 0.0:
-			indice_escolhido = i
-			break
-		if intensidade_atual < menor_intensidade:
-			menor_intensidade = intensidade_atual
-			indice_escolhido = i
+	# 2. Procura um bloco livre (sem nenhuma onda ativa)
+	for b: int in range(MAX_EMISSORES):
+		var inicio_bloco: int = b * ONDAS_POR_EMISSOR
+		var bloco_vazio: bool = true
+		for k: int in range(ONDAS_POR_EMISSOR):
+			if shader_dados[inicio_bloco + k].x > 0.0:
+				bloco_vazio = false
+				break
+		if bloco_vazio:
+			emissores_ids[b] = id_emissor
+			ponteiro_anel_emissor[b] = 0
+			return b
 	
+	# 3. Se todos os 8 blocos estiverem ocupados, reaproveita o bloco de objeto mais antigo (protegendo Voz = -1 e Passos = -2)
+	for b: int in range(MAX_EMISSORES):
+		if emissores_ids[b] != -1 and emissores_ids[b] != -2:
+			var inicio_bloco: int = b * ONDAS_POR_EMISSOR
+			for k: int in range(ONDAS_POR_EMISSOR):
+				shader_pos_raio[inicio_bloco + k].w = 0.0
+				shader_dados[inicio_bloco + k].x = 0.0
+			emissores_ids[b] = id_emissor
+			ponteiro_anel_emissor[b] = 0
+			return b
+	
+	return 0
+
+## Retorna o próximo slot (0..7) dentro do bloco exclusivo daquele emissor (buffer circular de 8 ondas)
+func _obter_slot_exclusivo(id_emissor: int) -> int:
+	var bloco: int = _obter_bloco_emissor(id_emissor)
+	var inicio_bloco: int = bloco * ONDAS_POR_EMISSOR
+	
+	# Procura primeiro um slot livre dentro das 8 ondas deste emissor
+	for k: int in range(ONDAS_POR_EMISSOR):
+		var slot: int = inicio_bloco + k
+		if shader_dados[slot].x <= 0.0:
+			return slot
+	
+	# Se este emissor já tem 8 ondas ativas simultaneamente, recicla apenas a mais antiga DELE
+	var offset: int = ponteiro_anel_emissor[bloco]
+	ponteiro_anel_emissor[bloco] = (offset + 1) % ONDAS_POR_EMISSOR
+	return inicio_bloco + offset
+
+## id_emissor: -1 = Voz | -2 = Passos | get_instance_id() = Objeto individual
+func emitir_pulso_sonoro(origem: Vector3, nivel_volume: float, tom_agudo: float = 0.5, id_emissor: int = 0) -> void:
 	var vol: float = clamp(nivel_volume, 0.0, 1.0)
 	var tom: float = clamp(tom_agudo, 0.0, 1.0)
 	
@@ -176,39 +239,67 @@ func emitir_pulso_sonoro(origem: Vector3, nivel_volume: float, tom_agudo: float 
 	var duracao_onda: float = max(lerpf(duracao_grave, duracao_agudo, tom), 0.05)
 	var espessura_onda: float = lerpf(espessura_grave, espessura_agudo, tom)
 	var int_inicial: float = lerpf(0.65, 1.35, vol)
+	var vel_onda: float = alcance_onda / duracao_onda
 	
-	shader_pos_raio[indice_escolhido] = Vector4(origem.x, origem.y, origem.z, 0.0)
-	shader_dados[indice_escolhido] = Vector4(int_inicial, espessura_onda, 0.0, 0.0)
+	emitir_pulso_personalizado(origem, alcance_onda, vel_onda, espessura_onda, int_inicial, id_emissor)
+
+func emitir_pulso_personalizado(origem: Vector3, raio_max: float, velocidade_expansao: float, espessura: float, brilho_inicial: float, id_emissor: int = 0) -> void:
+	var id_real: int = id_emissor if id_emissor != 0 else get_instance_id()
+	var idx: int = _obter_slot_exclusivo(id_real)
 	
-	intensidades_iniciais[indice_escolhido] = int_inicial
-	alcances[indice_escolhido] = alcance_onda
-	velocidades[indice_escolhido] = alcance_onda / duracao_onda
+	shader_pos_raio[idx] = Vector4(origem.x, origem.y, origem.z, 0.0)
+	shader_dados[idx] = Vector4(brilho_inicial, espessura, 0.0, 0.0)
 	
-	tempo_desde_ultimo_pulso = 0.0
+	intensidades_iniciais[idx] = brilho_inicial
+	alcances[idx] = max(raio_max, 0.1)
+	velocidades[idx] = max(velocidade_expansao, 0.1)
+	
+	if id_real == -1:
+		tempo_desde_ultimo_pulso = 0.0
 	precisa_atualizar_shader = true
+
+func _executar_passo(pos_chao: Vector3) -> void:
+	emitir_pulso_personalizado(
+		pos_chao,
+		raio_alcance_passo,
+		velocidade_onda_passo,
+		espessura_onda_passo,
+		brilho_onda_passo,
+		-2
+	)
+	
+	if not sons_passos.is_empty() and player_audio_passo:
+		var stream_passo: AudioStream = sons_passos[indice_passo_atual]
+		indice_passo_atual = (indice_passo_atual + 1) % sons_passos.size()
+		
+		if stream_passo:
+			player_audio_passo.global_position = pos_chao
+			player_audio_passo.stream = stream_passo
+			player_audio_passo.volume_db = volume_audio_passo_db
+			player_audio_passo.pitch_scale = randf_range(0.95, 1.05)
+			player_audio_passo.play()
 
 func _process(delta: float) -> void:
 	tempo_desde_ultimo_pulso += delta
 	tempo_debug += delta
 	
-	if passos_ativos:
+	# 1. Passos do jogador (Bloco próprio de até 8 ondas, id = -2)
+	if passos_ativos and player_referencia:
 		var ref_movimento: Node3D = camera_vr if camera_vr else player_referencia
 		if ref_movimento:
 			var pos_atual := Vector2(ref_movimento.global_position.x, ref_movimento.global_position.z)
 			var deslocamento: float = pos_atual.distance_to(ultima_pos_horizontal)
-		
-		# Ignora teletransportes maiores que 2m em um único frame
+			
 			if deslocamento < 2.0:
 				distancia_acumulada += deslocamento
 				if distancia_acumulada >= distancia_passo:
 					distancia_acumulada = 0.0
-				# Origem no chão (Y do Player), som grave (0.15) e volume suave
 					var pos_chao := Vector3(pos_atual.x, player_referencia.global_position.y + 0.05, pos_atual.y)
-					emitir_pulso_sonoro(pos_chao, volume_passo, 0.15)
-					
+					_executar_passo(pos_chao)
+			
 			ultima_pos_horizontal = pos_atual
 	
-	# 1. Captura do microfone e disparo de novos pulsos
+	# 2. Captura do microfone (Bloco próprio de até 8 ondas, id = -1)
 	if analisador_espectro and player_referencia:
 		var grave: float = analisador_espectro.get_magnitude_for_frequency_range(85.0, 420.0).length()
 		var agudo: float = analisador_espectro.get_magnitude_for_frequency_range(950.0, 4800.0).length() * 2.2
@@ -223,13 +314,16 @@ func _process(delta: float) -> void:
 			var tom_agudo: float = clamp(agudo / max(energia_total, 0.00001), 0.0, 1.0)
 			
 			var origem_voz: Vector3 = player_referencia.global_position + Vector3(0, 1.6, 0)
-			emitir_pulso_sonoro(origem_voz, nivel_volume, tom_agudo)
+			emitir_pulso_sonoro(origem_voz, nivel_volume, tom_agudo, -1)
 	
-	# 2. Expansão das ondas ativas e envio para o shader
+	# 3. Expansão das ondas ativas e envio para o shader
 	var alguma_onda_ativa: bool = false
-	for i: int in range(MAX_ONDAS):
+	var maior_indice_ativo: int = 0
+	
+	for i: int in range(MAX_SLOTS_TOTAIS):
 		if shader_dados[i].x > 0.0:
 			alguma_onda_ativa = true
+			maior_indice_ativo = i + 1
 			var novo_raio: float = shader_pos_raio[i].w + velocidades[i] * delta
 			var alcance_max: float = max(alcances[i], 0.01)
 			
@@ -244,5 +338,5 @@ func _process(delta: float) -> void:
 			precisa_atualizar_shader = true
 	
 	if precisa_atualizar_shader:
-		_enviar_arrays_para_shader()
-		precisa_atualizar_shader = alguma_onda_ativa	
+		_enviar_arrays_para_shader(maior_indice_ativo)
+		precisa_atualizar_shader = alguma_onda_ativa

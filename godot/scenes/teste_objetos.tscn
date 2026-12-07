@@ -1,0 +1,174 @@
+[gd_scene load_steps=35 format=3 uid="uid://w7l6mynvsxha"]
+
+[ext_resource type="ArrayMesh" uid="uid://6gk5vs1jd8rr" path="res://assets/models/baias/cubicle_panel.obj" id="1_uel7f"]
+[ext_resource type="ArrayMesh" uid="uid://dclwkvjbax2nj" path="res://assets/models/baias/desk_lamp.obj" id="2_qmi66"]
+[ext_resource type="ArrayMesh" uid="uid://yr2d3us1quqc" path="res://assets/models/baias/dot_matrix_printer.obj" id="3_h1vbu"]
+[ext_resource type="ArrayMesh" uid="uid://c5nhjv4pobnjw" path="res://assets/models/baias/fax_machine.obj" id="4_b852k"]
+[ext_resource type="ArrayMesh" uid="uid://b5202fme620jb" path="res://assets/models/baias/magazine_file.obj" id="5_7fmrk"]
+[ext_resource type="ArrayMesh" uid="uid://df8ac5sc21xtv" path="res://assets/models/baias/office_chair.obj" id="6_t7w11"]
+[ext_resource type="ArrayMesh" uid="uid://cpw0rspkl8uc0" path="res://assets/models/baias/office_phone.obj" id="7_eacr8"]
+[ext_resource type="ArrayMesh" uid="uid://dlb87jgxhd5b4" path="res://assets/models/baias/pc_set.obj" id="8_ttay1"]
+[ext_resource type="ArrayMesh" uid="uid://cnht1keh0xcwh" path="res://assets/models/baias/stapler_pencup.obj" id="9_4ik1f"]
+[ext_resource type="ArrayMesh" uid="uid://dm0253orpjcm2" path="res://assets/models/baias/trash_bin.obj" id="10_dg72r"]
+[ext_resource type="ArrayMesh" uid="uid://bwci2qb4jd2jv" path="res://assets/models/chefe/aquarium.obj" id="11_1m8uc"]
+[ext_resource type="ArrayMesh" uid="uid://c5nx1amoijlhb" path="res://assets/models/chefe/boombox.obj" id="12_28afo"]
+[ext_resource type="ArrayMesh" uid="uid://ct2b56io7t4rh" path="res://assets/models/chefe/credenza.obj" id="13_vqb3x"]
+[ext_resource type="ArrayMesh" uid="uid://xpg8akdy21ni" path="res://assets/models/chefe/executive_chair.obj" id="14_v2fhn"]
+[ext_resource type="ArrayMesh" uid="uid://cm0i2ce4k2mq3" path="res://assets/models/chefe/executive_desk.obj" id="15_cvl71"]
+[ext_resource type="ArrayMesh" uid="uid://chqgp77wiby7g" path="res://assets/models/chefe/newtons_cradle.obj" id="16_fdqqe"]
+[ext_resource type="ArrayMesh" uid="uid://cju5to5yyr03u" path="res://assets/models/chefe/wall_clock.obj" id="17_gtjku"]
+[ext_resource type="ArrayMesh" uid="uid://ceeipwg45aax8" path="res://assets/models/copa/coffee_maker.obj" id="18_we6i3"]
+[ext_resource type="ArrayMesh" uid="uid://csrmqfumx84ce" path="res://assets/models/copa/crt_tv_wall.obj" id="19_qbx4n"]
+[ext_resource type="ArrayMesh" uid="uid://b1lu6ipc8rv53" path="res://assets/models/copa/fridge.obj" id="20_kh3v7"]
+[ext_resource type="ArrayMesh" uid="uid://72ltcy1ofdis" path="res://assets/models/copa/microwave.obj" id="21_j102n"]
+[ext_resource type="ArrayMesh" uid="uid://d4bmjrhhtukat" path="res://assets/models/copa/vending_machine.obj" id="22_o06x2"]
+[ext_resource type="ArrayMesh" uid="uid://cmpk3frxml3o7" path="res://assets/models/copa/vinyl_sofa.obj" id="23_ujac7"]
+[ext_resource type="ArrayMesh" uid="uid://3408rb0xxhrn" path="res://assets/models/copa/water_cooler.obj" id="24_8ed7t"]
+[ext_resource type="ArrayMesh" uid="uid://chnppltrn7mbh" path="res://assets/models/manutencao/air_duct.obj" id="25_s5c3l"]
+[ext_resource type="ArrayMesh" uid="uid://1pyc2f1k7c0v" path="res://assets/models/manutencao/breaker_box.obj" id="26_gl62w"]
+[ext_resource type="ArrayMesh" uid="uid://7yrhkvwb4cny" path="res://assets/models/manutencao/filing_cabinet.obj" id="27_0pdj1"]
+[ext_resource type="ArrayMesh" uid="uid://c4ng8xc63qy1b" path="res://assets/models/manutencao/mop_bucket.obj" id="28_vdq0a"]
+[ext_resource type="ArrayMesh" uid="uid://c13tu16r2tcoa" path="res://assets/models/manutencao/server_rack.obj" id="29_cqh88"]
+[ext_resource type="ArrayMesh" uid="uid://bpivybt1he1qy" path="res://assets/models/manutencao/step_ladder.obj" id="30_6fgf4"]
+[ext_resource type="ArrayMesh" uid="uid://bpsehfsjrd28y" path="res://assets/models/portateis/flashlight.obj" id="31_as1gt"]
+[ext_resource type="ArrayMesh" uid="uid://cxbs80eo22rb2" path="res://assets/models/portateis/floppy_disk.obj" id="32_lstvy"]
+[ext_resource type="ArrayMesh" uid="uid://6pjlvwla5vro" path="res://assets/models/portateis/pager.obj" id="33_7q8nb"]
+[ext_resource type="ArrayMesh" uid="uid://svi8ier2blb" path="res://assets/models/portateis/toolbox.obj" id="34_6elf5"]
+
+[node name="Teste objetos" type="Node3D"]
+
+[node name="CubiclePanel" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5614824, 0, -2.469567)
+mesh = ExtResource("1_uel7f")
+
+[node name="DeskLamp" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8178086, 0, -2.2006693)
+mesh = ExtResource("2_qmi66")
+
+[node name="DotMatrixPrinter" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.3540983, 0, -0.055534124)
+mesh = ExtResource("3_h1vbu")
+
+[node name="FaxMachine" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.23709, -5.9604645e-08, -2.0760982)
+mesh = ExtResource("4_b852k")
+
+[node name="MagazineFile" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.818931, 0, -2.0067117)
+mesh = ExtResource("5_7fmrk")
+
+[node name="OfficeChair" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5074242, 0, -2.2268424)
+mesh = ExtResource("6_t7w11")
+
+[node name="OfficePhone" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6705713, -0.09423238, -0.2803583)
+mesh = ExtResource("7_eacr8")
+
+[node name="PcSet" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.93687236, 0.66969633, -0.10428989)
+mesh = ExtResource("8_ttay1")
+
+[node name="StaplerPencup" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1950421, 0, -1.516565)
+mesh = ExtResource("9_4ik1f")
+
+[node name="TrashBin" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4757175, 0, -2.5269456)
+mesh = ExtResource("10_dg72r")
+
+[node name="Aquarium" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.094488, 0, -0.13066983)
+mesh = ExtResource("11_1m8uc")
+
+[node name="Boombox" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.170855, -0.14931601, -0.60895413)
+mesh = ExtResource("12_28afo")
+
+[node name="Credenza" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.99475765, 0, 0.24381661)
+mesh = ExtResource("13_vqb3x")
+
+[node name="ExecutiveChair" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9059505, 0, 0.06528008)
+mesh = ExtResource("14_v2fhn")
+
+[node name="ExecutiveDesk" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1744932, 0, 0.15863514)
+mesh = ExtResource("15_cvl71")
+
+[node name="NewtonsCradle" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6653814, 0, 0.11260986)
+mesh = ExtResource("16_fdqqe")
+
+[node name="WallClock" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.447782, 0, 0.16788912)
+mesh = ExtResource("17_gtjku")
+
+[node name="CoffeeMaker" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3683996, 0, -0.24285054)
+mesh = ExtResource("18_we6i3")
+
+[node name="CrtTvWall" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4368243, 0, 0.030234098)
+mesh = ExtResource("19_qbx4n")
+
+[node name="Fridge" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9573293, 0, 0.32827973)
+mesh = ExtResource("20_kh3v7")
+
+[node name="Microwave" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.186613, -0.43730676, -0.82182395)
+mesh = ExtResource("21_j102n")
+
+[node name="VendingMachine" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.4908905, -0.43730676, -0.89641607)
+mesh = ExtResource("22_o06x2")
+
+[node name="VinylSofa" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.212362, -0.43730676, -0.8759397)
+mesh = ExtResource("23_ujac7")
+
+[node name="WaterCooler" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.137142, -0.43730664, -0.83059585)
+mesh = ExtResource("24_8ed7t")
+
+[node name="AirDuct" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.619446, 0.032608986, -0.8586041)
+mesh = ExtResource("25_s5c3l")
+
+[node name="BreakerBox" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.769808, 0, -1.130034)
+mesh = ExtResource("26_gl62w")
+
+[node name="FilingCabinet" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.033253, 0, -0.40304375)
+mesh = ExtResource("27_0pdj1")
+
+[node name="MopBucket" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.7822747, 0, -0.14772034)
+mesh = ExtResource("28_vdq0a")
+
+[node name="ServerRack" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9141703, 0, 0.26751804)
+mesh = ExtResource("29_cqh88")
+
+[node name="StepLadder" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.169073, 0, -0.15910816)
+mesh = ExtResource("30_6fgf4")
+
+[node name="Flashlight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.00689, -0.146501, -0.8551433)
+mesh = ExtResource("31_as1gt")
+
+[node name="FloppyDisk" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.832399, 0, -0.35731316)
+mesh = ExtResource("32_lstvy")
+
+[node name="Pager" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.804963, 0, -0.17495346)
+mesh = ExtResource("33_7q8nb")
+
+[node name="Toolbox" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.552967, 0, -0.31458664)
+mesh = ExtResource("34_6elf5")
