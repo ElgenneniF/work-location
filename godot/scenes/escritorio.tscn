@@ -37,8 +37,12 @@ shader_parameter/total_ondas_ativas = 0
 shader_parameter/sonar_pos_raio = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/sonar_dados = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/cor_onda = Color(1, 1, 1, 1)
+shader_parameter/largura_linha = 0.025
+shader_parameter/suavidade_borda = 1.2
 shader_parameter/multiplicador_rastro = 2.2
-shader_parameter/escala_grade = 0.5
+shader_parameter/forca_quinas = 1.1
+shader_parameter/forca_silhueta = 0.85
+shader_parameter/preenchimento_base = 0.0
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_72q2y"]
 points = PackedVector3Array(-0.5, -7.5, -25, 0.5, -7.5, -25, -0.5, -7.5, 25, -0.5, 7.499999, -25, 0.5, 7.499999, -25, 0.5, -7.5, 25, -0.5, 7.499999, 25, 0.5, 7.499999, 25)
@@ -53,8 +57,12 @@ shader_parameter/total_ondas_ativas = 0
 shader_parameter/sonar_pos_raio = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/sonar_dados = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/cor_onda = Color(1, 1, 1, 1)
+shader_parameter/largura_linha = 0.025
+shader_parameter/suavidade_borda = 1.2
 shader_parameter/multiplicador_rastro = 2.2
-shader_parameter/escala_grade = 2.0
+shader_parameter/forca_quinas = 1.1
+shader_parameter/forca_silhueta = 0.85
+shader_parameter/preenchimento_base = 0.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_a1orh"]
 render_priority = 0
@@ -63,8 +71,12 @@ shader_parameter/total_ondas_ativas = 0
 shader_parameter/sonar_pos_raio = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/sonar_dados = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/cor_onda = Color(1, 1, 1, 1)
+shader_parameter/largura_linha = 0.025
+shader_parameter/suavidade_borda = 1.2
 shader_parameter/multiplicador_rastro = 2.2
-shader_parameter/escala_grade = 2.0
+shader_parameter/forca_quinas = 1.1
+shader_parameter/forca_silhueta = 0.85
+shader_parameter/preenchimento_base = 0.0
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_4ib1c"]
 points = PackedVector3Array(25, 7.499999, 0.5, 25, 7.499999, -0.5, -25, 7.499999, 0.5, 25, -7.5, 0.5, 25, -7.5, -0.5, -25, 7.499999, -0.5, -25, -7.5, 0.5, -25, -7.5, -0.5)
@@ -79,8 +91,12 @@ shader_parameter/total_ondas_ativas = 0
 shader_parameter/sonar_pos_raio = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/sonar_dados = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/cor_onda = Color(1, 1, 1, 1)
+shader_parameter/largura_linha = 0.025
+shader_parameter/suavidade_borda = 1.2
 shader_parameter/multiplicador_rastro = 2.2
-shader_parameter/escala_grade = 2.0
+shader_parameter/forca_quinas = 1.1
+shader_parameter/forca_silhueta = 0.85
+shader_parameter/preenchimento_base = 0.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_pdsfl"]
 render_priority = 0
@@ -89,8 +105,12 @@ shader_parameter/total_ondas_ativas = 0
 shader_parameter/sonar_pos_raio = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/sonar_dados = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/cor_onda = Color(1, 1, 1, 1)
+shader_parameter/largura_linha = 0.025
+shader_parameter/suavidade_borda = 1.2
 shader_parameter/multiplicador_rastro = 2.2
-shader_parameter/escala_grade = 0.0
+shader_parameter/forca_quinas = 1.1
+shader_parameter/forca_silhueta = 0.85
+shader_parameter/preenchimento_base = 0.0
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_01o3i"]
 size = Vector3(16, 0.3, 4.7)
@@ -108,8 +128,12 @@ shader_parameter/total_ondas_ativas = 0
 shader_parameter/sonar_pos_raio = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/sonar_dados = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/cor_onda = Color(0.7490196, 0.16862746, 0, 1)
+shader_parameter/largura_linha = 0.025
+shader_parameter/suavidade_borda = 1.2
 shader_parameter/multiplicador_rastro = 2.2
-shader_parameter/escala_grade = 0.0
+shader_parameter/forca_quinas = 1.1
+shader_parameter/forca_silhueta = 0.85
+shader_parameter/preenchimento_base = 0.0
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_tftrl"]
 points = PackedVector3Array(0.20877865, 0.6053739, 0.481923, 0.1942195, 0.60302466, 0.481923, 0.22419432, 0.60302466, 0.481923, 0.12570557, 0.87685984, 0.47417423, -0.12507084, 0.87685984, 0.47417423, 0.18113956, 0.5945086, 0.481923, 0.2372742, 0.5945086, 0.481923, 0.26109836, 0.9699491, 0.45499125, 0.124927014, 0.88537586, 0.47266224, 0.24723986, 0.58144087, 0.481923, -0.124292284, 0.88537586, 0.47266224, -0.26038578, 0.9699491, 0.45499125, -0.12507084, 0.79067147, 0.47417423, 0.16953889, 0.56528974, 0.481923, 0.17265317, 0.5807067, 0.481923, 0.37959626, 1.1114918, 0.42191717, 0.2549477, 0.5660239, 0.481923, -0.37966225, 1.1114918, 0.42191717, -0.3858129, 1.0661218, 0.42191717, -0.26038578, 0.16767815, 0.45499125, 0.17265317, 0.5507537, 0.481923, 0.38574693, 1.0661218, 0.42191717, 0.39415547, 1.1107576, 0.41568038, 0.37033132, 1.1252936, 0.409538, 0.2511327, 0.5507537, 0.481923, 0.38574693, 0.05227095, 0.42191717, -0.39040646, 1.1107576, 0.41568038, -0.36813945, 1.1252936, 0.409538, -0.3858129, 0.05227095, 0.42191717, 0.26109836, 0.16767815, 0.45499125, 0.20877865, 0.5260865, 0.481923, 0.1942195, 0.52843577, 0.481923, 0.18113956, 0.537686, 0.481923, 0.39415547, 0.051536806, 0.41114447, 0.40038404, 1.1114918, 0.40188375, 0.2703633, 1.499119, -0.23890284, 0.24186775, 1.5, -0.21121511, 0.20496371, 1.499119, -0.2004424, 0.2372742, 0.537686, 0.481923, 0.37492487, 0, 0.38648066, -0.38199794, 1.1238254, 0.40188375, -0.2704293, 1.5, -0.23890284, -0.27502283, 1.4938332, -0.23578443, -0.3942993, 1.1114918, 0.40188375, -0.3942993, 1.0652407, 0.409538, -0.3942993, 0.05227095, 0.41029403, -0.20580824, 1.499119, -0.2004424, -0.24193375, 1.5, -0.21121511, -0.3750687, 0.0007341425, 0.38648066, -0.2680936, 0, 0.38648066, 0.22419432, 0.5291699, 0.481923, 0.37492487, 0, -0.44812, 0.39415547, 0.05227095, -0.47117734, 0.40038404, 1.1122259, -0.46352306, 0.28570107, 1.4938332, -0.2758513, 0.2741783, 1.4938332, -0.23578443, 0.28032896, 1.499119, -0.27660728, 0.2703633, 1.499119, -0.3150677, 0.24186775, 1.499119, -0.34275544, 0.20574227, 1.499119, -0.35352814, -0.20658681, 1.499119, -0.35352814, -0.24193375, 1.499119, -0.34275544, -0.2704293, 1.499119, -0.3150677, -0.28039494, 1.499119, -0.2758513, -0.28584492, 1.4938332, -0.27660728, -0.395, 1.1122259, -0.46352306, -0.3942993, 0.05227095, -0.47117734, -0.3750687, 0, 0.25494036, 0.38574693, 0.040671498, -0.47117734, -0.3750687, 0, -0.44812, -0.3858129, 0.05227095, -0.483462, 0.38574693, 0.05227095, -0.47968212, 0.39571258, 1.1098766, -0.4773197, 0.2741783, 1.4938332, -0.31809163, 0.24498203, 1.4938332, -0.34738582, 0.20574227, 1.4938332, -0.35815853, -0.20658681, 1.4938332, -0.35815853, -0.24504802, 1.4938332, -0.34738582, -0.27502283, 1.4938332, -0.31809163, -0.3896279, 1.1098766, -0.4773197, -0.3942993, 1.0661218, -0.47117734, 0.2934089, 0.13141151, -0.483462, -0.3858129, 1.0661218, -0.483462, 0.38574693, 1.0661218, -0.483462, 0.37959626, 1.1122259, -0.483462, -0.37966225, 1.1122259, -0.483462)
@@ -121,8 +145,12 @@ shader_parameter/total_ondas_ativas = 0
 shader_parameter/sonar_pos_raio = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/sonar_dados = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/cor_onda = Color(1, 1, 1, 1)
+shader_parameter/largura_linha = 0.025
+shader_parameter/suavidade_borda = 1.2
 shader_parameter/multiplicador_rastro = 2.2
-shader_parameter/escala_grade = 2.0
+shader_parameter/forca_quinas = 1.1
+shader_parameter/forca_silhueta = 0.85
+shader_parameter/preenchimento_base = 0.0
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_y4jg1"]
 
@@ -133,8 +161,12 @@ shader_parameter/total_ondas_ativas = 0
 shader_parameter/sonar_pos_raio = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/sonar_dados = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/cor_onda = Color(0.7246092, 0.82550013, 1.1551381e-06, 1)
+shader_parameter/largura_linha = 0.025
+shader_parameter/suavidade_borda = 1.2
 shader_parameter/multiplicador_rastro = 2.2
-shader_parameter/escala_grade = 0.0
+shader_parameter/forca_quinas = 1.1
+shader_parameter/forca_silhueta = 0.85
+shader_parameter/preenchimento_base = 0.0
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_01o3i"]
 points = PackedVector3Array(-0.25942263, 1.1936178, 0.3651035, -0.25321287, 1.1051292, 0.3651035, 0.3189439, 2, 0.33636412, -0.3190099, 2, 0.33636412, -0.31795293, 0.039937355, 0.33636412, 0.3189439, 0.039937355, 0.33636412, 0.32918337, 2, 0.33018997, -0.3292494, 2, 0.33018997, -0.3292494, 0.039937355, 0.33018997, -0.29331207, 0.00293657, 0.28189895, -0.27791977, 0.00293657, 0.29013124, -0.272767, 0, 0.28704414, -0.26556632, 0.0009788567, 0.29013124, 0.26655725, 0, 0.29013124, 0.28089258, 0, 0.28601512, 0.2911981, 0, 0.2799144, 0.32918337, 0.039937355, 0.33018997, 0.337441, 2, 0.31585702, -0.337441, 2, 0.31585702, -0.337441, 0.039937355, 0.31585702, -0.29846483, 0, 0.26756606, -0.2830065, 0, 0.2799144, 0.29938975, 0, 0.26756606, 0.337441, 0.039937355, 0.31585702, 0.337441, 2, 0.29836348, -0.337441, 2, 0.29733446, -0.337441, 0.039937355, 0.29836348, -0.30256063, 0, 0.25418863, 0.30143765, 0, 0.25418863, 0.3045425, 0.00293657, 0.25418863, 0.337441, 0.039937355, 0.29836348, 0.33024034, 1.9988254, -0.38373744, 0.2911981, 2, -0.385722, 0.33123127, 0.04091621, -0.385722, -0.33645007, 1.9988254, -0.3847665, -0.337441, 0.04091621, -0.385722, -0.29225507, 0, -0.29950386, -0.29945576, 0.00293657, -0.31177875, 0.30143765, 0, -0.29847485, 0.3045425, 0.00293657, -0.29847485, 0.32713547, 1.9988254, -0.385722, -0.29020718, 1.9988254, -0.385722, 0.30044672, 0, -0.3107497, 0.2911981, 0, -0.32927227, 0.28089258, 0, -0.33544648, 0.26655725, 0.00293657, -0.34360522, -0.272767, 0, -0.34059164, -0.29225507, 1.9741582, -0.385722, -0.29020718, 0, -0.3303013, 0.26655725, 0, -0.33750454)
@@ -152,8 +184,12 @@ shader_parameter/total_ondas_ativas = 0
 shader_parameter/sonar_pos_raio = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/sonar_dados = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/cor_onda = Color(0.1, 0.85, 1, 1)
+shader_parameter/largura_linha = 0.025
+shader_parameter/suavidade_borda = 1.2
 shader_parameter/multiplicador_rastro = 2.2
-shader_parameter/escala_grade = 2.0
+shader_parameter/forca_quinas = 1.1
+shader_parameter/forca_silhueta = 0.85
+shader_parameter/preenchimento_base = 0.0
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ugdxd"]
 points = PackedVector3Array(-0.03645677, -0.19565594, 0.018509217, 0.036877938, 0.19556469, 0.018500678, 0.036885343, 0.19560418, -0.018104397, -0.19548908, 0.036662966, -0.018112341, 0.0549565, -0.03649163, -0.18847355, 0.109662406, -0.03040411, 0.16437456, 0.19589728, -0.030534599, -0.024243018, -0.10321194, 0.012154902, 0.17048293, -0.10309531, 0.01819276, -0.1698909, -0.13886383, -0.13300274, -0.054198176, 0.08506045, -0.17583664, -0.04223024, 0.0846168, 0.108562894, -0.14456314, -0.10884035, 0.16354153, -0.036121488, 0.12666717, 0.12043056, 0.09655953, -0.04837185, 0.12749632, 0.14591551, -0.10841807, -0.102569014, 0.1329386, 0.08463091, -0.14478731, 0.108781025, -0.030155184, -0.13355516, -0.14552766, 0.15776545, 0.11511771, -0.0422098, -0.017971927, 0.12134885, -0.15756874, 0.0308315, -0.0183482, 0.19627239, 0.1520087, -0.024274174, -0.12729649, -0.16290817, 0.07854478, 0.08476338, -0.18183947, -0.04855146, 0.06692498, 0.1829265, -0.012135972, 0.07935095, 0.15805061, -0.121411845, -0.011933589, 0.09664829, -0.12058871, -0.12643327, -0.011934059, -0.12141655, 0.15805672, -0.16945739, -0.05451511, -0.09068383, -0.14477573, 0.08456285, -0.10855072, 0.05475784, 0.10915369, 0.15787067, -0.07845567, 0.17546844, 0.054633494)
@@ -316,7 +352,7 @@ sensibilidade_volume = 90.0
 intervalo_entre_pulsos = 0.7
 player_referencia = NodePath("../Player")
 mic_player = NodePath("AudioStreamPlayer")
-distancia_passo = 1.0
+distancia_passo = 3.0
 sons_passos = Array[AudioStream]([ExtResource("8_ugdxd"), ExtResource("9_01o3i")])
 camera_vr = NodePath("../Player")
 
