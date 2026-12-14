@@ -1,8 +1,9 @@
-[gd_scene load_steps=11 format=4 uid="uid://io0dg3v6t5fj"]
+[gd_scene load_steps=12 format=4 uid="uid://io0dg3v6t5fj"]
 
 [ext_resource type="Script" uid="uid://7j388gfpby58" path="res://scripts/player.gd" id="1_3vyb7"]
 [ext_resource type="Shader" uid="uid://fodv7kunauxx" path="res://shaders/ecolocalizacao.gdshader" id="2_g2els"]
 [ext_resource type="Script" uid="uid://dyxpytweij7wp" path="res://scripts/controle_mao.gd" id="2_qhqgy"]
+[ext_resource type="AudioStream" uid="uid://da63gm1ud0e5m" path="res://assets/sounds/palma.wav" id="3_dqkch"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qhqgy"]
 radius = 0.4
@@ -14,11 +15,16 @@ height = 0.2
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_qhqgy"]
 render_priority = 0
 shader = ExtResource("2_g2els")
+shader_parameter/total_ondas_ativas = 0
 shader_parameter/sonar_pos_raio = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/sonar_dados = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/cor_onda = Color(1, 1, 1, 1)
+shader_parameter/largura_linha = 0.025
+shader_parameter/suavidade_borda = 1.2
 shader_parameter/multiplicador_rastro = 2.2
-shader_parameter/escala_grade = 0.0
+shader_parameter/forca_quinas = 1.1
+shader_parameter/forca_silhueta = 0.85
+shader_parameter/preenchimento_base = 0.0
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_qhqgy"]
 radius = 0.25
@@ -30,11 +36,16 @@ height = 0.2
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_dqkch"]
 render_priority = 0
 shader = ExtResource("2_g2els")
+shader_parameter/total_ondas_ativas = 0
 shader_parameter/sonar_pos_raio = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/sonar_dados = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/cor_onda = Color(1, 1, 1, 1)
+shader_parameter/largura_linha = 0.025
+shader_parameter/suavidade_borda = 1.2
 shader_parameter/multiplicador_rastro = 2.2
-shader_parameter/escala_grade = 2.0
+shader_parameter/forca_quinas = 1.1
+shader_parameter/forca_silhueta = 0.85
+shader_parameter/preenchimento_base = 0.0
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_dqkch"]
 radius = 0.25
@@ -43,6 +54,7 @@ radius = 0.25
 collision_layer = 2
 collision_mask = 5
 script = ExtResource("1_3vyb7")
+velocidade = 2.5
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
@@ -56,6 +68,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
 tracker = &"right_hand"
 script = ExtResource("2_qhqgy")
 corpo_jogador = NodePath("../..")
+audio_palma = ExtResource("3_dqkch")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="XROrigin3D/MaoDireita"]
 mesh = SubResource("SphereMesh_g2els")

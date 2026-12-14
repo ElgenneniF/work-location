@@ -1,0 +1,43 @@
+[gd_scene load_steps=8 format=4 uid="uid://dqwk3ecke6kho"]
+
+[ext_resource type="Script" uid="uid://bh28hww8sbyxe" path="res://scripts/objeto_fisico_sonar.gd" id="1_faun5"]
+[ext_resource type="ArrayMesh" uid="uid://ck4vvvv0ypfp5" path="res://assets/models/martelo.obj" id="2_0l2nw"]
+[ext_resource type="Shader" uid="uid://fodv7kunauxx" path="res://shaders/ecolocalizacao.gdshader" id="3_ae3ua"]
+[ext_resource type="AudioStream" uid="uid://bnyyuk34puv3j" path="res://assets/sounds/batida.wav" id="4_gsins"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ygafa"]
+render_priority = 0
+shader = ExtResource("3_ae3ua")
+shader_parameter/total_ondas_ativas = 0
+shader_parameter/sonar_pos_raio = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/sonar_dados = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/cor_onda = Color(0.76, 0.0456, 0.09322661, 1)
+shader_parameter/largura_linha = 0.025
+shader_parameter/suavidade_borda = 1.2
+shader_parameter/multiplicador_rastro = 2.2
+shader_parameter/forca_quinas = 1.1
+shader_parameter/forca_silhueta = 0.85
+shader_parameter/preenchimento_base = 0.0
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_rh0j0"]
+points = PackedVector3Array(0.50793654, 0.050782777, 0.059512936, -0.29999998, -0.064614125, -0.055883974, -0.25880408, 0.049206346, -0.049999997, -0.29999998, 0.055090323, 0.06382048, -0.29999998, -0.064614125, 0.06382048, 0.50793654, -0.06030658, -0.051576428, 0.50793654, -0.06030658, 0.059512936, 0.49689937, 0.049206346, -0.049999997)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_g1xw2"]
+points = PackedVector3Array(-0.4994556, -0.099999994, -0.23927666, -0.28575778, 0.114263974, 0.26587301, -0.50793654, 0.114263974, -0.25793654, -0.4994556, -0.099999994, 0.24721314, -0.28575778, -0.10791475, -0.25793654, -0.50793654, 0.114263974, 0.26587301, -0.28575778, -0.10791475, 0.26587301, -0.28575778, 0.114263974, -0.25793654, -0.2731037, 0.049485788, -0.049999997)
+
+[node name="RigidBody3D3" type="RigidBody3D" node_paths=PackedStringArray("som_impacto") groups=["martelo"]]
+script = ExtResource("1_faun5")
+som_impacto = NodePath("AudioStreamPlayer3D")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = ExtResource("2_0l2nw")
+surface_material_override/0 = SubResource("ShaderMaterial_ygafa")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="."]
+shape = SubResource("ConvexPolygonShape3D_rh0j0")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="."]
+shape = SubResource("ConvexPolygonShape3D_g1xw2")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("4_gsins")

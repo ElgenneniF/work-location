@@ -4,6 +4,7 @@ extends CharacterBody3D
 @export var velocidade_vr: float = 2.5
 @export var angulo_giro_vr: float = 30.0
 @export var sensibilidade_mouse: float = 0.002
+@export var forca_empurrao: float = 2.5
 
 @export_group("Sincronização Corporal VR")
 @export var colisor_corpo: CollisionShape3D # Arraste o CollisionShape3D filho do Player aqui
@@ -26,6 +27,11 @@ func _ready() -> void:
 	# Garante que o rastreamento do Quest 3S use o chão físico real
 	if XRServer.primary_interface and XRServer.primary_interface.is_initialized():
 		XRServer.primary_interface.xr_origin = xr_origin
+		
+	if XRServer.primary_interface != null and XRServer.primary_interface.is_initialized():
+		$XROrigin3D.position.y += DadosJogo.offset_y_vr
+	else:
+		$XROrigin3D/XRCamera3D.position.y = DadosJogo.altura_real_vr
 
 func ativar_modo_pc() -> void:
 	modo_pc = true
@@ -102,6 +108,16 @@ func _physics_process(delta: float) -> void:
 				pode_girar_vr = true
 
 	move_and_slide()
+
+	# 3. Empurra objetos físicos (como a porta) quando o jogador encosta neles
+	for i in get_slide_collision_count():
+		var colisao: KinematicCollision3D = get_slide_collision(i)
+		var corpo := colisao.get_collider() as RigidBody3D
+		if corpo:
+			var ponto_impacto: Vector3 = colisao.get_position() - corpo.global_position
+			var direcao_empurrao: Vector3 = -colisao.get_normal()
+			direcao_empurrao.y = 0.0
+			corpo.apply_impulse(direcao_empurrao * forca_empurrao, ponto_impacto)
 
 func _sincronizar_corpo_com_cabeca() -> void:
 	if not camera or not colisor_corpo:

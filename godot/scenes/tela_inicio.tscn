@@ -1,0 +1,155 @@
+[gd_scene load_steps=8 format=3 uid="uid://qui1ggr02cxh"]
+
+[ext_resource type="Script" uid="uid://b8ixr7kn1dugd" path="res://scripts/tela_inicio.gd" id="1_6a7or"]
+[ext_resource type="Script" uid="uid://dnfte67vax7rb" path="res://menu_inicio.gd" id="1_ado4s"]
+
+[sub_resource type="Environment" id="Environment_6a7or"]
+background_mode = 1
+
+[sub_resource type="QuadMesh" id="QuadMesh_ado4s"]
+size = Vector2(2.4, 1.35)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_6a7or"]
+viewport_path = NodePath("TelaFlutuante/SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6a7or"]
+resource_local_to_scene = true
+cull_mode = 2
+shading_mode = 0
+albedo_texture = SubResource("ViewportTexture_6a7or")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0autr"]
+size = Vector3(2.4, 1.35, 0.05)
+
+[node name="TelaInicio" type="Node3D"]
+script = ExtResource("1_6a7or")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_6a7or")
+
+[node name="XROrigin3D" type="XROrigin3D" parent="."]
+
+[node name="XRController3D2" type="XRController3D" parent="XROrigin3D"]
+tracker = &"left_hand"
+
+[node name="XRCamera3D" type="XRCamera3D" parent="XROrigin3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+current = true
+
+[node name="XRController3D" type="XRController3D" parent="XROrigin3D"]
+tracker = &"right_hand"
+
+[node name="RayCast3D" type="RayCast3D" parent="XROrigin3D/XRController3D"]
+target_position = Vector3(0, 0, -4)
+
+[node name="TelaFlutuante" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -2)
+mesh = SubResource("QuadMesh_ado4s")
+surface_material_override/0 = SubResource("StandardMaterial3D_6a7or")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="TelaFlutuante"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TelaFlutuante/StaticBody3D"]
+shape = SubResource("BoxShape3D_0autr")
+
+[node name="SubViewport" type="SubViewport" parent="TelaFlutuante"]
+transparent_bg = true
+size = Vector2i(1280, 720)
+render_target_update_mode = 4
+
+[node name="MenuControl" type="Control" parent="TelaFlutuante/SubViewport"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_ado4s")
+cena_escritorio = "uid://8dsfpc7okqn0"
+
+[node name="PainelInicio" type="VBoxContainer" parent="TelaFlutuante/SubViewport/MenuControl"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="Titulo" type="Label" parent="TelaFlutuante/SubViewport/MenuControl/PainelInicio"]
+layout_mode = 2
+text = "Work Location
+"
+
+[node name="BntJogar" type="Button" parent="TelaFlutuante/SubViewport/MenuControl/PainelInicio"]
+layout_mode = 2
+text = "Jogar
+"
+
+[node name="BntSair" type="Button" parent="TelaFlutuante/SubViewport/MenuControl/PainelInicio"]
+layout_mode = 2
+text = "Sair"
+
+[node name="PainelAltura" type="VBoxContainer" parent="TelaFlutuante/SubViewport/MenuControl"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="Label" type="Label" parent="TelaFlutuante/SubViewport/MenuControl/PainelAltura"]
+layout_mode = 2
+text = "Fique na sua posição de jogo e confirme sua altura"
+
+[node name="LabelAlturaValor" type="Label" parent="TelaFlutuante/SubViewport/MenuControl/PainelAltura"]
+layout_mode = 2
+text = "1.65 m"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TelaFlutuante/SubViewport/MenuControl/PainelAltura"]
+layout_mode = 2
+
+[node name="BtnAumentarAltura" type="Button" parent="TelaFlutuante/SubViewport/MenuControl/PainelAltura/HBoxContainer"]
+layout_mode = 2
+text = "+"
+
+[node name="BntDiminuirAltura" type="Button" parent="TelaFlutuante/SubViewport/MenuControl/PainelAltura/HBoxContainer"]
+layout_mode = 2
+text = "-"
+
+[node name="BtnConfirmarAltura" type="Button" parent="TelaFlutuante/SubViewport/MenuControl/PainelAltura"]
+layout_mode = 2
+text = "Confirmar Altura"
+
+[node name="PainelSlider" type="VBoxContainer" parent="TelaFlutuante/SubViewport/MenuControl"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="LabelMensagem" type="Label" parent="TelaFlutuante/SubViewport/MenuControl/PainelSlider"]
+custom_minimum_size = Vector2(900, 80)
+layout_mode = 2
+autowrap_mode = 2
+
+[node name="LabelContador" type="Label" parent="TelaFlutuante/SubViewport/MenuControl/PainelSlider"]
+layout_mode = 2
+text = "1 / 3"
+
+[node name="BotoesSlider" type="HBoxContainer" parent="TelaFlutuante/SubViewport/MenuControl/PainelSlider"]
+layout_mode = 2
+
+[node name="BtnAnterior" type="Button" parent="TelaFlutuante/SubViewport/MenuControl/PainelSlider/BotoesSlider"]
+layout_mode = 2
+text = "Anterior"
+
+[node name="BntProximo" type="Button" parent="TelaFlutuante/SubViewport/MenuControl/PainelSlider/BotoesSlider"]
+layout_mode = 2
+text = "Próximo"

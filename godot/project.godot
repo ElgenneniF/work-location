@@ -11,13 +11,22 @@ config_version=5
 [application]
 
 config/name="work-location"
-run/main_scene="uid://8dsfpc7okqn0"
+run/main_scene="uid://qui1ggr02cxh"
 config/features=PackedStringArray("4.5", "Mobile")
 config/icon="res://icon.svg"
 
 [audio]
 
 driver/enable_input=true
+
+[autoload]
+
+DadosJogo="*res://scripts/dados_jogo.gd"
+MCPRuntimeServer="*res://addons/godot_mcp_toolkit/runtime/mcp_runtime_server.gd"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/godot_mcp_toolkit/plugin.cfg")
 
 [rendering]
 
