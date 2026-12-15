@@ -6,28 +6,21 @@ signal grip_pressionado
 signal grip_solto
 
 @export var eh_mao_direita: bool = true
-@export var corpo_jogador: PhysicsBody3D # Arraste o nó Player (CharacterBody3D) aqui, ou ele acha sozinho
+@export var corpo_jogador: PhysicsBody3D # Arraste o nó Player (CharacterBody3D) aqui, ou será detetado automaticamente
+@export var permitir_agarrar_com_gatilho: bool = true # Permite apanhar objetos tanto com o Grip como com o Trigger
 
 @export_group("Palma (Sonar)")
 @export var palma_ativa: bool = true
-@export var audio_palma: AudioStream # Arraste o .wav (Mono) da palma aqui!
+@export var audio_palma: AudioStream # Arraste o ficheiro .wav (Mono) da palma aqui
 @export var som_palma: AudioStreamPlayer3D # Opcional: criado automaticamente se ficar vazio
 @export var outra_mao: XRController3D # Opcional: localizado automaticamente entre os irmãos
-@export var distancia_palma: float = 0.15 # Distância em metros para considerar toque das mãos
+@export var distancia_palma: float = 0.15 # Distância em metros para considerar o toque das mãos
 @export var velocidade_minima_palma: float = 1.0 # Velocidade mínima de aproximação (m/s)
 @export var velocidade_maxima_palma: float = 4.5 # Velocidade para força máxima da onda (m/s)
-@export_range(0.0, 1.0) var tom_palma: float = 0.85 # Som agudo/estalado no shader
-@export var exigir_maos_vazias: bool = true # Impede bater palma segurando objetos
+@export_range(0.0, 1.0) var tom_palma: float = 0.85
+@export var exigir_maos_vazias: bool = true # Impede bater palmas enquanto segura objetos
 
-var em_modo_vr: bool = false
-var distancia_pc: float = 0.65
-var camera_ref: Camera3D
-
-var area_deteccao: Area3D
-var objeto_segurado: RigidBody3D = null
-var pai_original: Node = null
-var layer_original: int = 1
-var mask_original: int = 1
+var function_pickup: Node = null
 var gatilho_segurando: bool = false
 var grip_segurando: bool = false
 
@@ -35,18 +28,16 @@ var posicao_anterior: Vector3 = Vector3.ZERO
 var velocidade_mao: Vector3 = Vector3.ZERO
 var cooldown_batida_mao: float = 0.0
 
-# Controle da palma
+# Controlo da palma
 var gerenciador_sonar: Node = null
 var cooldown_palma: float = 0.0
 var pode_bater_palma: bool = true
-var animacao_palma_pc: float = 0.0
 
 func _ready() -> void:
-	em_modo_vr = XRServer.primary_interface != null and XRServer.primary_interface.is_initialized()
-	area_deteccao = get_node_or_null("Area3D")
 	posicao_anterior = global_position
-	
-	# Tenta encontrar o corpo físico do Player automaticamente se não for atribuído
+	function_pickup = get_node_or_null("FunctionPickup")
+
+	# Procura o corpo físico do Player automaticamente caso não tenha sido atribuído
 	if not corpo_jogador:
 		var candidato: Node = get_parent()
 		while candidato:
@@ -55,44 +46,48 @@ func _ready() -> void:
 				break
 			candidato = candidato.get_parent()
 
-	# Localiza o GerenciadorSonar da cena
+	# Liga os sinais de apanhar e largar do XR Tools
+	if function_pickup:
+		if function_pickup.has_signal("has_picked_up"):
+			function_pickup.has_picked_up.connect(_on_xrtools_pegou)
+		if function_pickup.has_signal("has_dropped"):
+			function_pickup.has_dropped.connect(_on_xrtools_soltou)
+
+	# Localiza o GerenciadorSonar na cena
 	gerenciador_sonar = get_tree().get_first_node_in_group("gerenciador_sonar")
 	if not gerenciador_sonar and get_tree().current_scene:
 		gerenciador_sonar = get_tree().current_scene.find_child("GerenciadorSonar", true, false)
 
-	# Apenas a mão direita gerencia a detecção e o áudio da palma para não disparar duas vezes
+	# Apenas a mão direita gere a deteção e o áudio da palma para não disparar duas vezes
 	if eh_mao_direita:
 		_configurar_palma()
-	
-	# Permite pegar e soltar com QUALQUER UM dos dois gatilhos (frontal ou grip lateral)
-	gatilho_pressionado.connect(_on_gatilho_agarrar)
-	gatilho_solto.connect(_on_gatilho_soltar)
-	grip_pressionado.connect(_on_grip_agarrar)
-	grip_solto.connect(_on_grip_soltar)
-	
-	if em_modo_vr:
-		button_pressed.connect(_on_vr_button_pressed)
-		button_released.connect(_on_vr_button_released)
-	else:
-		camera_ref = get_parent().get_node_or_null("XRCamera3D")
 
-func _on_gatilho_agarrar() -> void:
-	gatilho_segurando = true
-	_tentar_pegar()
+	button_pressed.connect(_on_vr_button_pressed)
+	button_released.connect(_on_vr_button_released)
 
-func _on_gatilho_soltar() -> void:
-	gatilho_segurando = false
-	if not grip_segurando:
-		_soltar_objeto()
+func _on_xrtools_pegou(objeto: Node3D) -> void:
+	if not is_instance_valid(objeto):
+		return
+	if "esta_segurado" in objeto:
+		objeto.esta_segurado = true
+	if corpo_jogador and objeto is PhysicsBody3D:
+		objeto.add_collision_exception_with(corpo_jogador)
 
-func _on_grip_agarrar() -> void:
-	grip_segurando = true
-	_tentar_pegar()
+func _on_xrtools_soltou(objeto: Node3D) -> void:
+	if not is_instance_valid(objeto):
+		return
+	if "esta_segurado" in objeto:
+		objeto.esta_segurado = false
+	if corpo_jogador and objeto is PhysicsBody3D:
+		get_tree().create_timer(0.25).timeout.connect(func() -> void:
+			if is_instance_valid(objeto) and is_instance_valid(corpo_jogador):
+				objeto.remove_collision_exception_with(corpo_jogador)
+		)
 
-func _on_grip_soltar() -> void:
-	grip_segurando = false
-	if not gatilho_segurando:
-		_soltar_objeto()
+func obter_objeto_segurado() -> Node3D:
+	if function_pickup and "picked_up_object" in function_pickup:
+		return function_pickup.picked_up_object
+	return null
 
 func _configurar_palma() -> void:
 	if not outra_mao and get_parent():
@@ -119,21 +114,12 @@ func _process(delta: float) -> void:
 		cooldown_batida_mao -= delta
 	if cooldown_palma > 0.0:
 		cooldown_palma -= delta
-	if animacao_palma_pc > 0.0:
-		animacao_palma_pc = maxf(0.0, animacao_palma_pc - delta * 4.5)
 
-	if not em_modo_vr and camera_ref:
-		var lado_base: float = 0.25 if eh_mao_direita else -0.25
-		var fator_juntar: float = sin(animacao_palma_pc * PI)
-		var lado: float = lerpf(lado_base, 0.03 if eh_mao_direita else -0.03, fator_juntar)
-		var offset := Vector3(lado, -0.22, -distancia_pc)
-		global_transform = camera_ref.global_transform.translated_local(offset)
-	
 	if delta > 0.0:
 		velocidade_mao = (global_position - posicao_anterior) / delta
 	posicao_anterior = global_position
 
-	if eh_mao_direita and palma_ativa and em_modo_vr:
+	if eh_mao_direita and palma_ativa:
 		_verificar_palma_vr()
 
 func _verificar_palma_vr() -> void:
@@ -141,8 +127,8 @@ func _verificar_palma_vr() -> void:
 		return
 
 	if exigir_maos_vazias:
-		var outra_segurando: bool = ("objeto_segurado" in outra_mao) and outra_mao.objeto_segurado != null
-		if objeto_segurado != null or outra_segurando:
+		var outra_segurando: bool = outra_mao.has_method("obter_objeto_segurado") and outra_mao.obter_objeto_segurado() != null
+		if obter_objeto_segurado() != null or outra_segurando:
 			return
 
 	var vetor_entre_maos: Vector3 = outra_mao.global_position - global_position
@@ -182,23 +168,23 @@ func _executar_palma(ponto_mundo: Vector3, intensidade: float) -> void:
 	if gerenciador_sonar and gerenciador_sonar.has_method("emitir_pulso_sonoro"):
 		gerenciador_sonar.emitir_pulso_sonoro(ponto_mundo, intensidade, tom_palma, -3)
 
-	if em_modo_vr:
-		var forca_haptica: float = clampf(intensidade * 0.85, 0.3, 1.0)
-		trigger_haptic_pulse("haptic", 180.0, forca_haptica, 0.07, 0.0)
-		if is_instance_valid(outra_mao):
-			outra_mao.trigger_haptic_pulse("haptic", 180.0, forca_haptica, 0.07, 0.0)
+	var forca_haptica: float = clampf(intensidade * 0.85, 0.3, 1.0)
+	trigger_haptic_pulse("haptic", 180.0, forca_haptica, 0.07, 0.0)
+	if is_instance_valid(outra_mao):
+		outra_mao.trigger_haptic_pulse("haptic", 180.0, forca_haptica, 0.07, 0.0)
 
 func _physics_process(_delta: float) -> void:
-	if objeto_segurado and cooldown_batida_mao <= 0.0:
-		_verificar_batida_com_objeto()
+	var obj_segurado: Node3D = obter_objeto_segurado()
+	if obj_segurado and cooldown_batida_mao <= 0.0:
+		_verificar_batida_com_objeto(obj_segurado)
 
-func _verificar_batida_com_objeto() -> void:
+func _verificar_batida_com_objeto(obj_segurado: Node3D) -> void:
 	var vel: float = velocidade_mao.length()
 	if vel < 0.35:
 		return
 
 	var col_shape: CollisionShape3D = null
-	for filho: Node in objeto_segurado.get_children():
+	for filho: Node in obj_segurado.get_children():
 		if filho is CollisionShape3D and not filho.disabled and filho.shape:
 			col_shape = filho
 			break
@@ -212,7 +198,9 @@ func _verificar_batida_com_objeto() -> void:
 	params.collide_with_areas = true
 	params.collision_mask = 1 | 8
 
-	var exclusoes: Array[RID] = [objeto_segurado.get_rid()]
+	var exclusoes: Array[RID] = []
+	if obj_segurado is CollisionObject3D:
+		exclusoes.append(obj_segurado.get_rid())
 	if corpo_jogador:
 		exclusoes.append(corpo_jogador.get_rid())
 	params.exclude = exclusoes
@@ -224,7 +212,7 @@ func _verificar_batida_com_objeto() -> void:
 			continue
 
 		if alvo.has_method("registrar_batida"):
-			alvo.registrar_batida(objeto_segurado, vel, objeto_segurado.global_position)
+			alvo.registrar_batida(obj_segurado, vel, obj_segurado.global_position)
 			cooldown_batida_mao = 0.18
 			return
 
@@ -232,101 +220,27 @@ func _verificar_batida_com_objeto() -> void:
 			var no_atual: Node = alvo as Node
 			while no_atual:
 				if no_atual.has_method("registrar_batida"):
-					no_atual.registrar_batida(objeto_segurado, vel, objeto_segurado.global_position)
+					no_atual.registrar_batida(obj_segurado, vel, obj_segurado.global_position)
 					cooldown_batida_mao = 0.25
 					return
 				no_atual = no_atual.get_parent()
 
-func _tentar_pegar() -> void:
-	if objeto_segurado or not area_deteccao:
-		return
-	
-	for corpo: Node3D in area_deteccao.get_overlapping_bodies():
-		if corpo.is_in_group("nao_agarrar"):
-			continue
-		if corpo is RigidBody3D:
-			objeto_segurado = corpo
-			pai_original = objeto_segurado.get_parent()
-			layer_original = objeto_segurado.collision_layer
-			mask_original = objeto_segurado.collision_mask
-			
-			objeto_segurado.collision_layer = 8
-			objeto_segurado.collision_mask = 1
-			if corpo_jogador:
-				objeto_segurado.add_collision_exception_with(corpo_jogador)
-			
-			if "esta_segurado" in objeto_segurado:
-				objeto_segurado.esta_segurado = true
-			
-			objeto_segurado.freeze = true
-			objeto_segurado.reparent(self, true)
-			break
-
-func _soltar_objeto() -> void:
-	if not objeto_segurado:
-		return
-	
-	var obj: RigidBody3D = objeto_segurado
-	objeto_segurado = null
-	
-	if pai_original:
-		obj.reparent(pai_original, true)
-	pai_original = null
-	
-	obj.collision_layer = layer_original
-	obj.collision_mask = mask_original
-	obj.freeze = false
-	obj.linear_velocity = velocidade_mao * 1.2
-	
-	if "esta_segurado" in obj:
-		obj.esta_segurado = false
-	
-	if corpo_jogador:
-		get_tree().create_timer(0.25).timeout.connect(func() -> void:
-			if is_instance_valid(obj) and is_instance_valid(corpo_jogador):
-				obj.remove_collision_exception_with(corpo_jogador)
-		)
-
-func _input(event: InputEvent) -> void:
-	if em_modo_vr:
-		return
-	
-	if event is InputEventMouseButton:
-		if event.button_index == MOUSE_BUTTON_WHEEL_UP and event.pressed:
-			distancia_pc = clamp(distancia_pc - 0.08, 0.3, 1.5)
-		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN and event.pressed:
-			distancia_pc = clamp(distancia_pc + 0.08, 0.3, 1.5)
-		elif eh_mao_direita and event.button_index == MOUSE_BUTTON_LEFT:
-			if event.pressed:
-				gatilho_pressionado.emit()
-			else:
-				gatilho_solto.emit()
-
-	if event is InputEventKey and not event.echo:
-		if event.pressed and event.keycode == KEY_C and palma_ativa:
-			animacao_palma_pc = 1.0
-			if eh_mao_direita and cooldown_palma <= 0.0:
-				var ponto_pc: Vector3 = (global_position + outra_mao.global_position) * 0.5 if is_instance_valid(outra_mao) else global_position
-				_executar_palma(ponto_pc, 0.85)
-		elif eh_mao_direita and event.keycode == KEY_E:
-			if event.pressed:
-				grip_pressionado.emit()
-			else:
-				grip_solto.emit()
-		elif not eh_mao_direita and event.keycode == KEY_Q:
-			if event.pressed:
-				grip_pressionado.emit()
-			else:
-				grip_solto.emit()
-
 func _on_vr_button_pressed(nome_botao: String) -> void:
 	if nome_botao == "trigger_click":
+		gatilho_segurando = true
 		gatilho_pressionado.emit()
+		if permitir_agarrar_com_gatilho and not grip_segurando:
+			input_float_changed.emit("grip", 1.0)
 	elif nome_botao == "grip_click":
+		grip_segurando = true
 		grip_pressionado.emit()
 
 func _on_vr_button_released(nome_botao: String) -> void:
 	if nome_botao == "trigger_click":
+		gatilho_segurando = false
 		gatilho_solto.emit()
+		if permitir_agarrar_com_gatilho and not grip_segurando:
+			input_float_changed.emit("grip", 0.0)
 	elif nome_botao == "grip_click":
+		grip_segurando = false
 		grip_solto.emit()

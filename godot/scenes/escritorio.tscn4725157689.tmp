@@ -1,0 +1,519 @@
+[gd_scene load_steps=55 format=4 uid="uid://8dsfpc7okqn0"]
+
+[ext_resource type="PackedScene" uid="uid://io0dg3v6t5fj" path="res://scenes/player.tscn" id="1_3j82l"]
+[ext_resource type="Script" uid="uid://dsonqgfy2g61x" path="res://scripts/escritorio.gd" id="1_y4jg1"]
+[ext_resource type="ArrayMesh" uid="uid://c5taqt6otl2dk" path="res://assets/models/Sem título.obj" id="3_01o3i"]
+[ext_resource type="PackedScene" uid="uid://dnvf1mbpm2s7y" path="res://scenes/pc.tscn" id="3_bs373"]
+[ext_resource type="Script" uid="uid://biqv25j3o5nxy" path="res://scripts/gerenciador_sonar.gd" id="3_kpsi3"]
+[ext_resource type="PackedScene" uid="uid://du6380ij5kn8u" path="res://scenes/stapler_pencup.tscn" id="4_f2f65"]
+[ext_resource type="Shader" uid="uid://fodv7kunauxx" path="res://shaders/ecolocalizacao.gdshader" id="5_4ib1c"]
+[ext_resource type="PackedScene" uid="uid://b5rxbguy6io7d" path="res://scenes/office_phone.tscn" id="5_oge1v"]
+[ext_resource type="PackedScene" uid="uid://caxojdrjlomgp" path="res://scenes/gerador.tscn" id="7_p8soe"]
+[ext_resource type="AudioStream" uid="uid://ctdeik0ut6ly5" path="res://assets/sounds/steps/JDSherbert - Footstep Foley SFX Pack - Footstep (Concrete - 1).wav" id="8_ugdxd"]
+[ext_resource type="AudioStream" uid="uid://bqrg5f4xagh51" path="res://assets/sounds/steps/JDSherbert - Footstep Foley SFX Pack - Footstep (Concrete - 2).wav" id="9_01o3i"]
+[ext_resource type="PackedScene" uid="uid://igb8al42cns8" path="res://scenes/porta.tscn" id="11_wetde"]
+[ext_resource type="PackedScene" uid="uid://clnjltc4t2i61" path="res://scenes/cadeira.tscn" id="12_01o3i"]
+[ext_resource type="Script" uid="uid://bp421xubx1cp2" path="res://scripts/emissor_estatico_sonar.gd" id="13_ooc2v"]
+[ext_resource type="ArrayMesh" uid="uid://cju5to5yyr03u" path="res://assets/models/chefe/wall_clock.obj" id="14_6h38i"]
+[ext_resource type="AudioStream" uid="uid://cx4ffd4ghfyft" path="res://assets/sounds/tick-1.wav" id="14_olbdh"]
+[ext_resource type="AudioStream" uid="uid://brmpb632qrsi0" path="res://assets/sounds/tick-2.wav" id="15_ddv6l"]
+[ext_resource type="PackedScene" uid="uid://dqwk3ecke6kho" path="res://scenes/martelo.tscn" id="16_efhpu"]
+[ext_resource type="PackedScene" uid="uid://chyc7wv2boonq" path="res://scenes/fridge.tscn" id="18_p8soe"]
+[ext_resource type="PackedScene" uid="uid://2nbqj6g18l7r" path="res://scenes/vinyl_sofa.tscn" id="25_qr8tn"]
+[ext_resource type="ArrayMesh" uid="uid://3408rb0xxhrn" path="res://assets/models/copa/water_cooler.obj" id="25_vdfii"]
+[ext_resource type="PackedScene" uid="uid://dip44v06avf74" path="res://scenes/gaveta.tscn" id="27_bs373"]
+[ext_resource type="ArrayMesh" uid="uid://dm0253orpjcm2" path="res://assets/models/baias/trash_bin.obj" id="29_38led"]
+
+[sub_resource type="Environment" id="Environment_3kkd5"]
+background_mode = 1
+ambient_light_source = 1
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_62ngd"]
+points = PackedVector3Array(-25, -5, -25, -25, 0.5, -25, 25, -5, -25, -25, -5, 25, -25, 0.5, 25, 25, 0.5, -25, 25, -5, 25, 25, 0.5, 25)
+
+[sub_resource type="BoxMesh" id="BoxMesh_g08l6"]
+size = Vector3(50, 1, 50)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_62ngd"]
+render_priority = 0
+shader = ExtResource("5_4ib1c")
+shader_parameter/total_ondas_ativas = 0
+shader_parameter/sonar_pos_raio = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/sonar_dados = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/cor_onda = Color(1, 1, 1, 1)
+shader_parameter/largura_linha = 0.025
+shader_parameter/suavidade_borda = 1.2
+shader_parameter/multiplicador_rastro = 2.2
+shader_parameter/forca_quinas = 1.1
+shader_parameter/forca_silhueta = 0.85
+shader_parameter/preenchimento_base = 0.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fhdqw"]
+size = Vector3(50, 1, 50)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tftrl"]
+render_priority = 0
+shader = ExtResource("5_4ib1c")
+shader_parameter/total_ondas_ativas = 0
+shader_parameter/sonar_pos_raio = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/sonar_dados = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/cor_onda = Color(0.85, 0.97, 1, 1)
+shader_parameter/largura_linha = 0.025
+shader_parameter/suavidade_borda = 1.2
+shader_parameter/multiplicador_rastro = 3.0
+shader_parameter/forca_quinas = 1.1
+shader_parameter/forca_silhueta = 0.85
+shader_parameter/preenchimento_base = 0.0
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_72q2y"]
+points = PackedVector3Array(-0.5, -7.5, -25, 0.5, -7.5, -25, -0.5, -7.5, 25, -0.5, 7.499999, -25, 0.5, 7.499999, -25, 0.5, -7.5, 25, -0.5, 7.499999, 25, 0.5, 7.499999, 25)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4ib1c"]
+size = Vector3(1, 15, 50)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h2uth"]
+render_priority = 0
+shader = ExtResource("5_4ib1c")
+shader_parameter/total_ondas_ativas = 0
+shader_parameter/sonar_pos_raio = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/sonar_dados = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/cor_onda = Color(1, 1, 1, 1)
+shader_parameter/largura_linha = 0.025
+shader_parameter/suavidade_borda = 1.2
+shader_parameter/multiplicador_rastro = 2.2
+shader_parameter/forca_quinas = 1.1
+shader_parameter/forca_silhueta = 0.85
+shader_parameter/preenchimento_base = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_a1orh"]
+render_priority = 0
+shader = ExtResource("5_4ib1c")
+shader_parameter/total_ondas_ativas = 0
+shader_parameter/sonar_pos_raio = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/sonar_dados = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/cor_onda = Color(1, 1, 1, 1)
+shader_parameter/largura_linha = 0.025
+shader_parameter/suavidade_borda = 1.2
+shader_parameter/multiplicador_rastro = 2.2
+shader_parameter/forca_quinas = 1.1
+shader_parameter/forca_silhueta = 0.85
+shader_parameter/preenchimento_base = 0.0
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_4ib1c"]
+points = PackedVector3Array(25, 7.499999, 0.5, 25, 7.499999, -0.5, -25, 7.499999, 0.5, 25, -7.5, 0.5, 25, -7.5, -0.5, -25, 7.499999, -0.5, -25, -7.5, 0.5, -25, -7.5, -0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_uaqpe"]
+size = Vector3(50, 15, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_uaqpe"]
+render_priority = 0
+shader = ExtResource("5_4ib1c")
+shader_parameter/total_ondas_ativas = 0
+shader_parameter/sonar_pos_raio = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/sonar_dados = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/cor_onda = Color(1, 1, 1, 1)
+shader_parameter/largura_linha = 0.025
+shader_parameter/suavidade_borda = 1.2
+shader_parameter/multiplicador_rastro = 2.2
+shader_parameter/forca_quinas = 1.1
+shader_parameter/forca_silhueta = 0.85
+shader_parameter/preenchimento_base = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pdsfl"]
+render_priority = 0
+shader = ExtResource("5_4ib1c")
+shader_parameter/total_ondas_ativas = 0
+shader_parameter/sonar_pos_raio = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/sonar_dados = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/cor_onda = Color(1, 1, 1, 1)
+shader_parameter/largura_linha = 0.025
+shader_parameter/suavidade_borda = 1.2
+shader_parameter/multiplicador_rastro = 2.2
+shader_parameter/forca_quinas = 1.1
+shader_parameter/forca_silhueta = 0.85
+shader_parameter/preenchimento_base = 0.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_01o3i"]
+size = Vector3(16, 0.3, 4.7)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pdsfl"]
+size = Vector3(16, 4, 0.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_olbdh"]
+size = Vector3(0.3, 4, 8)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_olbdh"]
+render_priority = 0
+shader = ExtResource("5_4ib1c")
+shader_parameter/total_ondas_ativas = 0
+shader_parameter/sonar_pos_raio = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/sonar_dados = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/cor_onda = Color(1, 1, 1, 1)
+shader_parameter/largura_linha = 0.025
+shader_parameter/suavidade_borda = 1.2
+shader_parameter/multiplicador_rastro = 2.2
+shader_parameter/forca_quinas = 1.1
+shader_parameter/forca_silhueta = 0.85
+shader_parameter/preenchimento_base = 0.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wetde"]
+size = Vector3(20, 10, 0.35)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fhdqw"]
+size = Vector3(20, 10, 0.35)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xrvi5"]
+render_priority = 0
+shader = ExtResource("5_4ib1c")
+shader_parameter/total_ondas_ativas = 0
+shader_parameter/sonar_pos_raio = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/sonar_dados = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/cor_onda = Color(0.85, 0.97, 1, 1)
+shader_parameter/largura_linha = 0.025
+shader_parameter/suavidade_borda = 1.2
+shader_parameter/multiplicador_rastro = 3.0
+shader_parameter/forca_quinas = 1.1
+shader_parameter/forca_silhueta = 0.85
+shader_parameter/preenchimento_base = 0.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_p8soe"]
+size = Vector3(5, 10, 0.35)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_efhpu"]
+render_priority = 0
+shader = ExtResource("5_4ib1c")
+shader_parameter/total_ondas_ativas = 0
+shader_parameter/sonar_pos_raio = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/sonar_dados = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/cor_onda = Color(0.85, 0.97, 1, 1)
+shader_parameter/largura_linha = 0.025
+shader_parameter/suavidade_borda = 1.2
+shader_parameter/multiplicador_rastro = 3.0
+shader_parameter/forca_quinas = 1.1
+shader_parameter/forca_silhueta = 0.85
+shader_parameter/preenchimento_base = 0.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xrvi5"]
+size = Vector3(0.35, 10, 20)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rokrc"]
+size = Vector3(0.35, 10, 20)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wv4d0"]
+render_priority = 0
+shader = ExtResource("5_4ib1c")
+shader_parameter/total_ondas_ativas = 0
+shader_parameter/sonar_pos_raio = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/sonar_dados = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/cor_onda = Color(0.85, 0.97, 1, 1)
+shader_parameter/largura_linha = 0.025
+shader_parameter/suavidade_borda = 1.2
+shader_parameter/multiplicador_rastro = 3.0
+shader_parameter/forca_quinas = 1.1
+shader_parameter/forca_silhueta = 0.85
+shader_parameter/preenchimento_base = 0.0
+
+[sub_resource type="AudioStreamMicrophone" id="AudioStreamMicrophone_62ngd"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_q3cgf"]
+render_priority = 0
+shader = ExtResource("5_4ib1c")
+shader_parameter/total_ondas_ativas = 0
+shader_parameter/sonar_pos_raio = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/sonar_dados = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/cor_onda = Color(0.85, 0.97, 1, 1)
+shader_parameter/largura_linha = 0.025
+shader_parameter/suavidade_borda = 1.2
+shader_parameter/multiplicador_rastro = 3.0
+shader_parameter/forca_quinas = 1.1
+shader_parameter/forca_silhueta = 0.85
+shader_parameter/preenchimento_base = 0.0
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_qr8tn"]
+points = PackedVector3Array(-0.010810594, 1.3580652, -0.09455457, -0.150897, 0.05849562, -0.1724218, 0.15046546, 0.055691075, -0.17316675, -0.16721109, -0.01111114, 0.120156504, -0.16721109, 1.277743, 0.053483315, 0.16612223, 1.3221526, 0.03125892, 0.16612223, -0.01111114, 0.120156504, -0.05607823, 1.3444271, -0.16868669, 0.010516651, 1.277743, 0.16464227, 0.15036274, 0.8808838, -0.17305033, -0.12273837, 0.65572953, 0.16464227, -0.15073714, 0.8800274, -0.1722406, 0.12164951, 0.65572953, 0.16464227, 0.099429466, 1.3444271, -0.1464253, -0.07829828, 1.3444271, 0.1423809, -0.16721109, 1.2997389, -0.05756471, -0.12273837, 0.011163294, 0.1423809, 0.07720942, 1.3444271, 0.1423809, 0.16612223, 1.277743, -0.05756471, 0.12164951, 0.011163294, 0.1423809, 0.14386956, 1.277743, 0.09793211, -0.14495842, 1.3444271, -0.1020135, -0.12273837, 1.3221526, 0.120156504, 0.07720942, 1.3221526, -0.16868669, 0.06856655, 0.60137886, 0.16587038, -0.14495842, 1.3444271, 0.07570771, 0.0712617, 1.3567152, 0.04923746, 0.14386956, 1.3221526, -0.1020135, 0.099429466, 1.277743, 0.1423809, -0.07262367, 1.359213, 0.028830003, -0.14495842, 1.277743, 0.09793211, -0.10051832, 1.3444271, -0.1464253)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_c6i3x"]
+render_priority = 0
+shader = ExtResource("5_4ib1c")
+shader_parameter/total_ondas_ativas = 0
+shader_parameter/sonar_pos_raio = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/sonar_dados = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/cor_onda = Color(0.85, 0.97, 1, 1)
+shader_parameter/largura_linha = 0.025
+shader_parameter/suavidade_borda = 1.2
+shader_parameter/multiplicador_rastro = 3.0
+shader_parameter/forca_quinas = 1.1
+shader_parameter/forca_silhueta = 0.85
+shader_parameter/preenchimento_base = 0.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vsras"]
+size = Vector3(0.5, 1, 1)
+
+[node name="Escritorio" type="Node3D"]
+script = ExtResource("1_y4jg1")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_3kkd5")
+
+[node name="Escritorio" type="StaticBody3D" parent="."]
+
+[node name="Chao" type="CollisionShape3D" parent="Escritorio"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.088, 0, -0.179)
+shape = SubResource("ConvexPolygonShape3D_62ngd")
+
+[node name="Chao2" type="MeshInstance3D" parent="Escritorio/Chao"]
+mesh = SubResource("BoxMesh_g08l6")
+skeleton = NodePath("../../..")
+surface_material_override/0 = SubResource("ShaderMaterial_62ngd")
+
+[node name="PcSet" parent="Escritorio/Chao" instance=ExtResource("3_bs373")]
+transform = Transform3D(3.5, 0, 0, 0, 3.5, 0, 0, 0, 3.5, 5.9084783, 2.143677, 7.018486)
+
+[node name="StaplerPencup" parent="Escritorio/Chao" instance=ExtResource("4_f2f65")]
+transform = Transform3D(-1.3113416e-07, 0, -3, 0, 3, 0, 3, 0, -1.3113416e-07, 7.4996395, 2.143677, 9.650632)
+
+[node name="OfficePhone" parent="Escritorio/Chao" instance=ExtResource("5_oge1v")]
+transform = Transform3D(4.512926, 0, -2.1525555, 0, 5, 0, 2.1525555, 0, 4.512926, 3.264385, 2.143677, 9.826862)
+
+[node name="StaplerPencup2" parent="Escritorio/Chao" instance=ExtResource("4_f2f65")]
+transform = Transform3D(1.4999999, 0, -2.5980763, 0, 3, 0, 2.5980763, 0, 1.4999999, -0.7136962, 2.143677, 9.448494)
+
+[node name="StaplerPencup" parent="Escritorio" instance=ExtResource("4_f2f65")]
+transform = Transform3D(-1.3113416e-07, 0, 3, 0, 3, 0, -3, 0, -1.3113416e-07, 4.407861, 2.1436768, 6.8958654)
+
+[node name="OfficePhone" parent="Escritorio" instance=ExtResource("5_oge1v")]
+transform = Transform3D(-5, 0, -7.54979e-07, 0, 5, 0, 7.54979e-07, 0, -5, 3.4011192, 2.1436768, 6.441415)
+
+[node name="Teto" type="CollisionShape3D" parent="Escritorio"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.088, 9.83467, -0.179)
+shape = SubResource("BoxShape3D_fhdqw")
+
+[node name="Chao2" type="MeshInstance3D" parent="Escritorio/Teto"]
+mesh = SubResource("BoxMesh_g08l6")
+skeleton = NodePath("../../..")
+surface_material_override/0 = SubResource("ShaderMaterial_tftrl")
+
+[node name="Parede-N" type="CollisionShape3D" parent="Escritorio"]
+transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 1, 25.5, 7, 0)
+shape = SubResource("ConvexPolygonShape3D_72q2y")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Escritorio/Parede-N"]
+mesh = SubResource("BoxMesh_4ib1c")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("ShaderMaterial_h2uth")
+
+[node name="Parede-S" type="CollisionShape3D" parent="Escritorio"]
+transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 1, -25, 7.5, 0)
+shape = SubResource("ConvexPolygonShape3D_72q2y")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Escritorio/Parede-S"]
+mesh = SubResource("BoxMesh_4ib1c")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("ShaderMaterial_a1orh")
+
+[node name="Parede-O" type="CollisionShape3D" parent="Escritorio"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.5, 25)
+shape = SubResource("ConvexPolygonShape3D_4ib1c")
+debug_fill = false
+
+[node name="Parede-O" type="MeshInstance3D" parent="Escritorio/Parede-O"]
+mesh = SubResource("BoxMesh_uaqpe")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("ShaderMaterial_uaqpe")
+
+[node name="Parede-L" type="CollisionShape3D" parent="Escritorio"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.5, -25)
+shape = SubResource("ConvexPolygonShape3D_4ib1c")
+debug_fill = false
+
+[node name="Parede-L" type="MeshInstance3D" parent="Escritorio/Parede-L"]
+mesh = SubResource("BoxMesh_uaqpe")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("ShaderMaterial_uaqpe")
+
+[node name="baia" type="StaticBody3D" parent="Escritorio"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.424272, 8)
+
+[node name="SemTítulo" type="MeshInstance3D" parent="Escritorio/baia"]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0)
+mesh = ExtResource("3_01o3i")
+skeleton = NodePath("../../..")
+surface_material_override/0 = SubResource("ShaderMaterial_pdsfl")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Escritorio/baia"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.43059516, 0)
+shape = SubResource("BoxShape3D_01o3i")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Escritorio/baia"]
+shape = SubResource("BoxShape3D_pdsfl")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Escritorio/baia"]
+shape = SubResource("BoxShape3D_olbdh")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="Escritorio/baia"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
+shape = SubResource("BoxShape3D_olbdh")
+
+[node name="CollisionShape3D5" type="CollisionShape3D" parent="Escritorio/baia"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 0)
+shape = SubResource("BoxShape3D_olbdh")
+
+[node name="CollisionShape3D6" type="CollisionShape3D" parent="Escritorio/baia"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 0)
+shape = SubResource("BoxShape3D_olbdh")
+
+[node name="CollisionShape3D7" type="CollisionShape3D" parent="Escritorio/baia"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 0)
+shape = SubResource("BoxShape3D_olbdh")
+
+[node name="gerador" parent="Escritorio" instance=ExtResource("7_p8soe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.508046, 0.53611994, -18)
+
+[node name="relogio" type="StaticBody3D" parent="Escritorio"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.977743, 5, 0)
+script = ExtResource("13_ooc2v")
+sons_loop = Array[AudioStream]([ExtResource("14_olbdh"), ExtResource("15_ddv6l")])
+
+[node name="WallClock" type="MeshInstance3D" parent="Escritorio/relogio"]
+transform = Transform3D(-1.3113416e-07, 0, 3, 0, 3, 0, -3, 0, -1.3113416e-07, -0.071863174, 0, 0)
+mesh = ExtResource("14_6h38i")
+skeleton = NodePath("../../..")
+surface_material_override/0 = SubResource("ShaderMaterial_olbdh")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Escritorio/relogio"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Escritorio"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 5, -14)
+shape = SubResource("BoxShape3D_wetde")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Escritorio/CollisionShape3D"]
+mesh = SubResource("BoxMesh_fhdqw")
+surface_material_override/0 = SubResource("ShaderMaterial_xrvi5")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Escritorio/CollisionShape3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.418024, 3.451357, 0)
+mesh = SubResource("BoxMesh_p8soe")
+surface_material_override/0 = SubResource("ShaderMaterial_efhpu")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Escritorio"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1, 5, -23.866108)
+shape = SubResource("BoxShape3D_xrvi5")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Escritorio/CollisionShape3D2"]
+mesh = SubResource("BoxMesh_rokrc")
+surface_material_override/0 = SubResource("ShaderMaterial_wv4d0")
+
+[node name="Player" parent="." instance=ExtResource("1_3j82l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8491194, 0.9, 15.20495)
+
+[node name="GerenciadorSonar" type="Node" parent="." node_paths=PackedStringArray("player_referencia", "mic_player", "camera_vr") groups=["gerenciador_sonar"]]
+script = ExtResource("3_kpsi3")
+alcance_minimo = 5.0
+alcance_maximo = 20.0
+duracao_grave = 3.0
+duracao_agudo = 2.0
+limiar_microfone = 0.00499999999999999
+sensibilidade_volume = 90.0
+intervalo_entre_pulsos = 0.7
+player_referencia = NodePath("../Player")
+mic_player = NodePath("AudioStreamPlayer")
+distancia_passo = 3.0
+sons_passos = Array[AudioStream]([ExtResource("8_ugdxd"), ExtResource("9_01o3i")])
+camera_vr = NodePath("../Player")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="GerenciadorSonar"]
+stream = SubResource("AudioStreamMicrophone_62ngd")
+bus = &"Microfone"
+
+[node name="cadeira2" parent="." instance=ExtResource("12_01o3i")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.8659999, 1, 11.584)
+
+[node name="cadeira3" parent="." instance=ExtResource("12_01o3i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.866, 1, 4.3329997)
+
+[node name="cadeira4" parent="." instance=ExtResource("12_01o3i")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6.388, 1, 11.288)
+
+[node name="cadeira5" parent="." instance=ExtResource("12_01o3i")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.1325288, 1, 11.422685)
+
+[node name="cadeira6" parent="." instance=ExtResource("12_01o3i")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6.2120004, 1, 11.054)
+
+[node name="cadeira7" parent="." instance=ExtResource("12_01o3i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8780231, 1, 4.5659995)
+
+[node name="cadeira8" parent="." instance=ExtResource("12_01o3i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8350463, 1, 4.6791635)
+
+[node name="cadeira" parent="." instance=ExtResource("12_01o3i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.079, 1, 4.1)
+
+[node name="Porta" parent="." instance=ExtResource("11_wetde")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.238592, 1.0047749, -14.002983)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+omni_range = 4096.0
+
+[node name="RigidBody3D" type="RigidBody3D" parent="."]
+transform = Transform3D(-7.430936e-08, 0, -1.7, 0, 1.7, 0, 1.7, 0, -7.430936e-08, 24.389816, 0.5, -1.4)
+
+[node name="WaterCooler" type="MeshInstance3D" parent="RigidBody3D"]
+mesh = ExtResource("25_vdfii")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("ShaderMaterial_q3cgf")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D"]
+shape = SubResource("ConvexPolygonShape3D_qr8tn")
+
+[node name="VinylSofa" parent="." instance=ExtResource("25_qr8tn")]
+transform = Transform3D(1.7, 0, 0, 0, 1.7, 0, 0, 0, 1.7, 24.325151, 0.5, 0.38889736)
+
+[node name="gaveta" parent="." instance=ExtResource("27_bs373")]
+transform = Transform3D(-6.556708e-08, 0, -1.5, 0, 0.5, 0, 1.5, 0, -6.556708e-08, 24.393772, 0.5, 2.3305736)
+
+[node name="PcSet" parent="." instance=ExtResource("3_bs373")]
+transform = Transform3D(3.5, 0, 0, 0, 3.5, 0, 0, 0, 3.5, 1.7642181, 2.1129572, 6.9293003)
+
+[node name="PcSet2" parent="." instance=ExtResource("3_bs373")]
+transform = Transform3D(3.5, 0, 0, 0, 3.5, 0, 0, 0, 3.5, -2.1252286, 2.1294641, 6.8520746)
+
+[node name="PcSet3" parent="." instance=ExtResource("3_bs373")]
+transform = Transform3D(3.5, 0, 0, 0, 3.5, 0, 0, 0, 3.5, -6.1357126, 2.143677, 6.759363)
+
+[node name="PcSet4" parent="." instance=ExtResource("3_bs373")]
+transform = Transform3D(-3.5, 0, -3.059797e-07, 0, 3.5, 0, 3.059797e-07, 0, -3.5, -6.047897, 2.1436768, 9.146597)
+
+[node name="PcSet5" parent="." instance=ExtResource("3_bs373")]
+transform = Transform3D(-3.5, 0, -3.059797e-07, 0, 3.5, 0, 3.059797e-07, 0, -3.5, -2.458765, 2.143677, 9.121584)
+
+[node name="PcSet6" parent="." instance=ExtResource("3_bs373")]
+transform = Transform3D(-3.5, 0, -3.059797e-07, 0, 3.5, 0, 3.059797e-07, 0, -3.5, 1.7329458, 2.143677, 9.10083)
+
+[node name="PcSet7" parent="." instance=ExtResource("3_bs373")]
+transform = Transform3D(-3.5, 0, -3.059797e-07, 0, 3.5, 0, 3.059797e-07, 0, -3.5, 5.8870234, 2.143677, 9.137884)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.581792, 0.49999905, 10.164591)
+
+[node name="TrashBin" type="MeshInstance3D" parent="StaticBody3D"]
+mesh = ExtResource("29_38led")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("ShaderMaterial_c6i3x")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5256084, 0)
+shape = SubResource("BoxShape3D_vsras")
+
+[node name="OfficePhone" parent="." instance=ExtResource("5_oge1v")]
+transform = Transform3D(2.8320315, 0, -4.1206307, 0, 5, 0, 4.1206307, 0, 2.8320315, -4.6811447, 2.143677, 9.812833)
+
+[node name="geladeira" parent="." instance=ExtResource("18_p8soe")]
+transform = Transform3D(-7.430936e-08, 0, -1.7, 0, 1.7, 0, 1.7, 0, -7.430936e-08, 24.374086, 0.49999952, -2.4379091)
+
+[node name="gaveta2" parent="." instance=ExtResource("27_bs373")]
+transform = Transform3D(-6.556708e-08, 0, -1.5, 0, 1.5, 0, 1.5, 0, -6.556708e-08, 24.419165, 0.49999964, 3.3721714)
+
+[node name="RigidBody3D3" parent="." instance=ExtResource("16_efhpu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.336811, 1.7161179, 2.3996613)
