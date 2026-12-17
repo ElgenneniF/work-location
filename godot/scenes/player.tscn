@@ -1,48 +1,53 @@
-[gd_scene load_steps=11 format=4 uid="uid://io0dg3v6t5fj"]
+[gd_scene load_steps=13 format=4 uid="uid://io0dg3v6t5fj"]
 
 [ext_resource type="Script" uid="uid://7j388gfpby58" path="res://scripts/player.gd" id="1_3vyb7"]
 [ext_resource type="Shader" uid="uid://fodv7kunauxx" path="res://shaders/ecolocalizacao.gdshader" id="2_g2els"]
 [ext_resource type="Script" uid="uid://dyxpytweij7wp" path="res://scripts/controle_mao.gd" id="2_qhqgy"]
+[ext_resource type="AudioStream" uid="uid://da63gm1ud0e5m" path="res://assets/sounds/palma.wav" id="3_dqkch"]
+[ext_resource type="PackedScene" uid="uid://l2n30mpbkdyw" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/right_hand_low.tscn" id="4_fjrip"]
+[ext_resource type="PackedScene" uid="uid://b4ysuy43poobf" path="res://addons/godot-xr-tools/functions/function_pickup.tscn" id="6_smehm"]
+[ext_resource type="PackedScene" uid="uid://b4kad2kuba1yn" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/left_hand_low.tscn" id="7_ur7pv"]
+[ext_resource type="Script" uid="uid://hoqg0188vjs6" path="res://scripts/microfone_sonar.gd" id="8_smehm"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qhqgy"]
 radius = 0.4
 
-[sub_resource type="SphereMesh" id="SphereMesh_g2els"]
-radius = 0.1
-height = 0.2
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_qhqgy"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_y4r1p"]
 render_priority = 0
 shader = ExtResource("2_g2els")
-shader_parameter/sonar_pos_raio = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/sonar_dados = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/cor_onda = Color(1, 1, 1, 1)
-shader_parameter/multiplicador_rastro = 2.2
-shader_parameter/escala_grade = 0.0
+shader_parameter/total_ondas_ativas = 0
+shader_parameter/sonar_pos_raio = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/sonar_dados = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/cor_onda = Color(0.85, 0.97, 1, 1)
+shader_parameter/largura_linha = 0.025
+shader_parameter/suavidade_borda = 1.2
+shader_parameter/multiplicador_rastro = 3.0
+shader_parameter/forca_quinas = 1.1
+shader_parameter/forca_silhueta = 0.85
+shader_parameter/preenchimento_base = 0.0
 
-[sub_resource type="SphereShape3D" id="SphereShape3D_qhqgy"]
-radius = 0.25
-
-[sub_resource type="SphereMesh" id="SphereMesh_qhqgy"]
-radius = 0.1
-height = 0.2
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_dqkch"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_d2wvv"]
 render_priority = 0
 shader = ExtResource("2_g2els")
-shader_parameter/sonar_pos_raio = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/sonar_dados = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/cor_onda = Color(1, 1, 1, 1)
-shader_parameter/multiplicador_rastro = 2.2
-shader_parameter/escala_grade = 2.0
+shader_parameter/total_ondas_ativas = 0
+shader_parameter/sonar_pos_raio = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/sonar_dados = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/cor_onda = Color(0.85, 0.97, 1, 1)
+shader_parameter/largura_linha = 0.025
+shader_parameter/suavidade_borda = 1.2
+shader_parameter/multiplicador_rastro = 3.0
+shader_parameter/forca_quinas = 1.1
+shader_parameter/forca_silhueta = 0.85
+shader_parameter/preenchimento_base = 0.0
 
-[sub_resource type="SphereShape3D" id="SphereShape3D_dqkch"]
-radius = 0.25
+[sub_resource type="AudioStreamMicrophone" id="AudioStreamMicrophone_ur7pv"]
 
-[node name="Player" type="CharacterBody3D"]
+[node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("colisor_corpo")]
 collision_layer = 2
 collision_mask = 5
 script = ExtResource("1_3vyb7")
+velocidade = 2.5
+colisor_corpo = NodePath("CollisionShape3D")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
@@ -56,17 +61,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
 tracker = &"right_hand"
 script = ExtResource("2_qhqgy")
 corpo_jogador = NodePath("../..")
+audio_palma = ExtResource("3_dqkch")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="XROrigin3D/MaoDireita"]
-mesh = SubResource("SphereMesh_g2els")
-surface_material_override/0 = SubResource("ShaderMaterial_qhqgy")
+[node name="RightHand" parent="XROrigin3D/MaoDireita" instance=ExtResource("4_fjrip")]
+hand_material_override = SubResource("ShaderMaterial_y4r1p")
 
-[node name="Area3D" type="Area3D" parent="XROrigin3D/MaoDireita"]
-collision_layer = 0
-collision_mask = 5
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="XROrigin3D/MaoDireita/Area3D"]
-shape = SubResource("SphereShape3D_qhqgy")
+[node name="FunctionPickup" parent="XROrigin3D/MaoDireita" instance=ExtResource("6_smehm")]
+ranged_distance = 0.5
 
 [node name="MaoEsquerda" type="XRController3D" parent="XROrigin3D" node_paths=PackedStringArray("corpo_jogador")]
 tracker = &"left_hand"
@@ -74,16 +75,19 @@ script = ExtResource("2_qhqgy")
 eh_mao_direita = false
 corpo_jogador = NodePath("../..")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="XROrigin3D/MaoEsquerda"]
-mesh = SubResource("SphereMesh_qhqgy")
-surface_material_override/0 = SubResource("ShaderMaterial_dqkch")
+[node name="FunctionPickup" parent="XROrigin3D/MaoEsquerda" instance=ExtResource("6_smehm")]
 
-[node name="Area3D" type="Area3D" parent="XROrigin3D/MaoEsquerda"]
-collision_layer = 0
-collision_mask = 5
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="XROrigin3D/MaoEsquerda/Area3D"]
-shape = SubResource("SphereShape3D_dqkch")
+[node name="LeftHand" parent="XROrigin3D/MaoEsquerda" instance=ExtResource("7_ur7pv")]
+hand_material_override = SubResource("ShaderMaterial_d2wvv")
 
 [node name="XRCamera3D" type="XRCamera3D" parent="XROrigin3D"]
 current = true
+
+[node name="MicrofoneSonar" type="Node" parent="." node_paths=PackedStringArray("mic_player", "camera_vr")]
+script = ExtResource("8_smehm")
+mic_player = NodePath("AudioStreamPlayer3D")
+camera_vr = NodePath("../XROrigin3D/XRCamera3D")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer" parent="MicrofoneSonar"]
+stream = SubResource("AudioStreamMicrophone_ur7pv")
+bus = &"Microfone"

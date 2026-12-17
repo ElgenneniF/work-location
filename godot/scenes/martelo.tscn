@@ -1,0 +1,49 @@
+[gd_scene load_steps=8 format=4 uid="uid://dlj7v6eaydlsv"]
+
+[ext_resource type="Script" uid="uid://bh28hww8sbyxe" path="res://scripts/objeto_fisico_sonar.gd" id="1_faun5"]
+[ext_resource type="ArrayMesh" uid="uid://ck4vvvv0ypfp5" path="res://assets/models/martelo.obj" id="2_0l2nw"]
+[ext_resource type="Shader" uid="uid://fodv7kunauxx" path="res://shaders/ecolocalizacao.gdshader" id="3_ae3ua"]
+[ext_resource type="AudioStream" uid="uid://bnyyuk34puv3j" path="res://assets/sounds/batida.wav" id="4_gsins"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ygafa"]
+render_priority = 0
+shader = ExtResource("3_ae3ua")
+shader_parameter/total_ondas_ativas = 0
+shader_parameter/sonar_pos_raio = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/sonar_dados = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/cor_onda = Color(0.76, 0.0456, 0.09322661, 1)
+shader_parameter/largura_linha = 0.025
+shader_parameter/suavidade_borda = 1.2
+shader_parameter/multiplicador_rastro = 2.2
+shader_parameter/forca_quinas = 1.1
+shader_parameter/forca_silhueta = 0.85
+shader_parameter/preenchimento_base = 0.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_faun5"]
+size = Vector3(0.3, 0.3, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0l2nw"]
+size = Vector3(0.7, 0.15, 0.2)
+
+[node name="RigidBody3D3" type="RigidBody3D" node_paths=PackedStringArray("som_impacto") groups=["martelo"]]
+collision_layer = 5
+contact_monitor = true
+max_contacts_reported = 4
+script = ExtResource("1_faun5")
+som_impacto = NodePath("AudioStreamPlayer3D")
+picked_up_layer = 65544
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = ExtResource("2_0l2nw")
+surface_material_override/0 = SubResource("ShaderMaterial_ygafa")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3914217, -0.00534606, 0)
+shape = SubResource("BoxShape3D_faun5")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14080405, -0.00534606, 0)
+shape = SubResource("BoxShape3D_0l2nw")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("4_gsins")

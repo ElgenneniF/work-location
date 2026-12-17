@@ -31,3 +31,22 @@ acabei por decidir seguir um caminho de deixar o jogo mais linear, vão ser sala
 - sala do chefe
 - sala da manutenção
 - banheiro 
+
+
+## Sem 4
+Fiz oq seria a demo do jogo
+adições:
+- mudança na aparencia da onda
+- adição do martelo e som quando bate em objetos
+- inicio do escritório e montar ele com alguns objetos
+- experiencia foi testada
+- os testes fluiram bem e ninguem teve um problema muito grande para executar eles, usar ondas de som e cores funcionaram para guiar o jogador
+- tela de inicio
+
+Mudança:
+- tamanho dos objetos ta muito grande, preciso aumentar o tamanho do jogador
+- adicionar uma tela de fim para quando a pessoa concertar o gerador
+- adicionar peças para concertar o gerador? ideia para se pensar
+- tentar arrumar o desinc entre saida do som e pos do player
+- talvez o andar ser com o movimento dos braços e corpo seja uma alternativa boa
+
