@@ -1,7 +1,7 @@
 [gd_scene load_steps=20 format=4 uid="uid://qui1ggr02cxh"]
 
 [ext_resource type="Script" uid="uid://b8ixr7kn1dugd" path="res://scripts/tela_inicio.gd" id="1_6a7or"]
-[ext_resource type="Script" uid="uid://dnfte67vax7rb" path="res://menu_inicio.gd" id="1_ado4s"]
+[ext_resource type="Script" uid="uid://dnfte67vax7rb" path="res://scripts/menu_inicio.gd" id="1_ado4s"]
 [ext_resource type="PackedScene" uid="uid://io0dg3v6t5fj" path="res://scenes/player.tscn" id="3_fd3d4"]
 [ext_resource type="Shader" uid="uid://fodv7kunauxx" path="res://shaders/ecolocalizacao.gdshader" id="5_ksslo"]
 [ext_resource type="Script" uid="uid://bh28hww8sbyxe" path="res://scripts/objeto_fisico_sonar.gd" id="6_5a5tx"]

@@ -18,7 +18,7 @@ const MAX_SLOTS_TOTAIS: int = ONDAS_POR_EMISSOR * MAX_EMISSORES # 64 slots
 @export var microfone_ativo: bool = true
 @export_range(0.0005, 0.1, 0.0005) var limiar_microfone: float = 0.002
 @export var sensibilidade_volume: float = 350.0
-@export var intervalo_entre_pulsos_mic: float = 0.18
+@export var intervalo_entre_pulsos_mic: float = 0.5
 
 @export_group("Passos do Jogador - Frequência e Áudio")
 @export var passos_ativos: bool = true
@@ -42,6 +42,16 @@ var analisador_espectro: AudioEffectSpectrumAnalyzerInstance
 var tempo_desde_ultimo_pulso_mic: float = 0.0
 var tempo_debug: float = 0.0
 
+# Estado da calibração / leitura em tempo real
+var ultima_energia_mic: float = 0.0
+var pausar_pulsos_voz: bool = false
+var microfone_calibrado: bool = false
+var ruido_base_calibrado: float = 0.0005
+var limiar_base_calibrado: float = 0.002
+var energia_fala_calibrada: float = 0.006
+var sensibilidade_base_calibrada: float = 350.0
+var multiplicador_sensibilidade: float = 1.0
+
 var ultima_pos_horizontal: Vector2 = Vector2.ZERO
 var distancia_acumulada: float = 0.0
 var indice_passo_atual: int = 0
@@ -63,6 +73,9 @@ var materiais_sonar: Array[ShaderMaterial] = []
 func _ready() -> void:
 	add_to_group("gerenciador_sonar")
 	_limpar_slots()
+
+	limiar_base_calibrado = limiar_microfone
+	sensibilidade_base_calibrada = sensibilidade_volume
 
 	if not is_instance_valid(player_audio_passo):
 		player_audio_passo = AudioStreamPlayer3D.new()
@@ -291,8 +304,78 @@ func _executar_passo(pos_chao: Vector3) -> void:
 			player_audio_passo.pitch_scale = randf_range(0.95, 1.05)
 			player_audio_passo.play()
 
+# --- API DE CALIBRAÇÃO DO MICROFONE ---
+
+func microfone_esta_pronto() -> bool:
+	return microfone_ativo and is_instance_valid(mic_player) and mic_player.playing and is_instance_valid(analisador_espectro)
+
+func obter_energia_microfone() -> float:
+	return ultima_energia_mic
+
+func aplicar_calibracao_microfone(media_silencio: float, desvio_silencio: float, media_fala: float, pico_fala: float) -> Dictionary:
+	var margem_ruido: float = maxf(desvio_silencio * 2.5, media_silencio * 0.35 + 0.00015)
+	var piso_ruido: float = media_silencio + margem_ruido
+	var diferenca_minima: float = maxf(0.0003, desvio_silencio * 1.5)
+
+	if media_fala <= media_silencio + diferenca_minima or pico_fala <= piso_ruido * 1.05:
+		return {
+			"sucesso": false,
+			"motivo": "Diferença muito pequena entre silêncio e voz.\nFale um pouco mais alto ou verifique o microfone."
+		}
+
+	# Usa a média do silêncio + margem de segurança (nunca ultrapassando 55% do caminho até a fala)
+	var limiar_sugerido: float = maxf(piso_ruido, lerpf(media_silencio, media_fala, 0.22))
+	var teto_inicial: float = maxf(0.0002, lerpf(media_silencio, media_fala, 0.55))
+
+	ruido_base_calibrado = maxf(media_silencio, 0.0)
+	energia_fala_calibrada = maxf(media_fala, limiar_sugerido + 0.0003)
+	limiar_base_calibrado = clampf(limiar_sugerido, 0.0002, minf(0.1, teto_inicial))
+
+	# Faz a fala normal calibrada atingir ~0.75 de volume (sobrando margem para sussurros e gritos)
+	var faixa_fala: float = maxf(energia_fala_calibrada - limiar_base_calibrado, 0.0005)
+	sensibilidade_base_calibrada = clampf(0.75 / faixa_fala, 5.0, 2000.0)
+
+	multiplicador_sensibilidade = 1.0
+	microfone_calibrado = true
+	_reaplicar_multiplicador_sensibilidade()
+
+	print("[DEBUG MIC] Calibrado! Silêncio: ", snappedf(media_silencio, 0.0001),
+		" | Fala: ", snappedf(media_fala, 0.0001),
+		" | Limiar: ", snappedf(limiar_microfone, 0.0001),
+		" | Sens: ", snappedf(sensibilidade_volume, 0.1))
+
+	return {
+		"sucesso": true,
+		"media_silencio": media_silencio,
+		"media_fala": media_fala,
+		"limiar": limiar_microfone,
+		"sensibilidade": sensibilidade_volume
+	}
+
+func ajustar_sensibilidade_usuario(delta_mult: float) -> float:
+	multiplicador_sensibilidade = clampf(multiplicador_sensibilidade + delta_mult, 0.4, 2.5)
+	_reaplicar_multiplicador_sensibilidade()
+	return multiplicador_sensibilidade
+
+func _reaplicar_multiplicador_sensibilidade() -> void:
+	var mult: float = clampf(multiplicador_sensibilidade, 0.4, 2.5)
+	sensibilidade_volume = clampf(sensibilidade_base_calibrada * mult, 5.0, 2500.0)
+
+	if mult >= 1.0:
+		# Mais sensível: aproxima o limiar da média do silêncio sem descer abaixo dela
+		var t: float = clampf((mult - 1.0) / 1.5, 0.0, 1.0)
+		limiar_microfone = lerpf(limiar_base_calibrado, ruido_base_calibrado + 0.0001, t * 0.55)
+	else:
+		# Menos sensível: sobe o limiar para ignorar ruídos mais fortes
+		var t: float = clampf((1.0 - mult) / 0.6, 0.0, 1.0)
+		var teto_limiar: float = maxf(limiar_base_calibrado, lerpf(ruido_base_calibrado, energia_fala_calibrada, 0.6))
+		limiar_microfone = lerpf(limiar_base_calibrado, teto_limiar, t * 0.6)
+
+# --- LOOP PRINCIPAL ---
+
 func _processar_microfone(delta: float) -> void:
 	if not microfone_ativo:
+		ultima_energia_mic = 0.0
 		return
 
 	tempo_desde_ultimo_pulso_mic += delta
@@ -302,18 +385,28 @@ func _processar_microfone(delta: float) -> void:
 		var bus_idx: int = AudioServer.get_bus_index("Microfone")
 		if bus_idx != -1:
 			analisador_espectro = AudioServer.get_bus_effect_instance(bus_idx, 0) as AudioEffectSpectrumAnalyzerInstance
+		ultima_energia_mic = 0.0
 		return
 
 	var grave: float = analisador_espectro.get_magnitude_for_frequency_range(85.0, 420.0).length()
 	var agudo: float = analisador_espectro.get_magnitude_for_frequency_range(950.0, 4800.0).length() * 2.2
 	var energia_total: float = grave + agudo
+	ultima_energia_mic = energia_total
 
 	if tempo_debug >= 0.5:
 		tempo_debug = 0.0
 		var bus_idx: int = AudioServer.get_bus_index("Microfone")
 		var pico_db: float = AudioServer.get_bus_peak_volume_left_db(bus_idx, 0) if bus_idx != -1 else -200.0
 		var nome_cena: String = ultima_cena.name if is_instance_valid(ultima_cena) else "nenhuma"
-		print("[DEBUG MIC] Cena: ", nome_cena, " | Tocando: ", mic_player.playing if is_instance_valid(mic_player) else false, " | Pico dB: ", snappedf(pico_db, 0.1), " | Energia: ", snappedf(energia_total, 0.0001))
+		print("[DEBUG MIC] Cena: ", nome_cena,
+			" | Tocando: ", mic_player.playing if is_instance_valid(mic_player) else false,
+			" | Pico dB: ", snappedf(pico_db, 0.1),
+			" | Energia: ", snappedf(energia_total, 0.0001),
+			" | Limiar: ", snappedf(limiar_microfone, 0.0001),
+			" | Sens: ", snappedf(sensibilidade_volume, 0.1))
+
+	if pausar_pulsos_voz:
+		return
 
 	if energia_total > limiar_microfone and tempo_desde_ultimo_pulso_mic >= intervalo_entre_pulsos_mic:
 		tempo_desde_ultimo_pulso_mic = 0.0

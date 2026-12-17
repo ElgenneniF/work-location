@@ -3,7 +3,7 @@ extends Node
 @export_group("Sensibilidade do Microfone")
 @export_range(0.0005, 0.1, 0.0005) var limiar_microfone: float = 0.002
 @export var sensibilidade_volume: float = 350.0
-@export var intervalo_entre_pulsos: float = 0.18
+@export var intervalo_entre_pulsos: float = 0.5
 @export var nome_bus_microfone: String = "Microfone"
 
 var mic_player: AudioStreamPlayer = null

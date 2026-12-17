@@ -46,7 +46,6 @@ shader_parameter/preenchimento_base = 0.0
 collision_layer = 2
 collision_mask = 5
 script = ExtResource("1_3vyb7")
-velocidade = 2.5
 colisor_corpo = NodePath("CollisionShape3D")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
@@ -83,10 +82,8 @@ hand_material_override = SubResource("ShaderMaterial_d2wvv")
 [node name="XRCamera3D" type="XRCamera3D" parent="XROrigin3D"]
 current = true
 
-[node name="MicrofoneSonar" type="Node" parent="." node_paths=PackedStringArray("mic_player", "camera_vr")]
+[node name="MicrofoneSonar" type="Node" parent="."]
 script = ExtResource("8_smehm")
-mic_player = NodePath("AudioStreamPlayer3D")
-camera_vr = NodePath("../XROrigin3D/XRCamera3D")
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer" parent="MicrofoneSonar"]
 stream = SubResource("AudioStreamMicrophone_ur7pv")

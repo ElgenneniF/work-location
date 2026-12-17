@@ -23,3 +23,6 @@ func _ready() -> void:
 		var mi: MeshInstance3D = no as MeshInstance3D
 		if mi.mesh == null or mi.mesh.get_surface_count() == 0:
 			print("MALHA VAZIA ENCONTRADA EM: ", mi.get_path(), " | Recurso: ", mi.mesh)
+
+func _process(delta: float) -> void:
+	DadosJogo.tempo_partida += delta
