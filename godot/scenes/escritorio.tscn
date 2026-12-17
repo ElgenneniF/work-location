@@ -1,26 +1,22 @@
-[gd_scene load_steps=55 format=4 uid="uid://8dsfpc7okqn0"]
+[gd_scene load_steps=48 format=4 uid="uid://8dsfpc7okqn0"]
 
 [ext_resource type="PackedScene" uid="uid://io0dg3v6t5fj" path="res://scenes/player.tscn" id="1_3j82l"]
 [ext_resource type="Script" uid="uid://dsonqgfy2g61x" path="res://scripts/escritorio.gd" id="1_y4jg1"]
 [ext_resource type="ArrayMesh" uid="uid://c5taqt6otl2dk" path="res://assets/models/Sem título.obj" id="3_01o3i"]
 [ext_resource type="PackedScene" uid="uid://dnvf1mbpm2s7y" path="res://scenes/pc.tscn" id="3_bs373"]
-[ext_resource type="Script" uid="uid://biqv25j3o5nxy" path="res://scripts/gerenciador_sonar.gd" id="3_kpsi3"]
 [ext_resource type="PackedScene" uid="uid://du6380ij5kn8u" path="res://scenes/stapler_pencup.tscn" id="4_f2f65"]
 [ext_resource type="Shader" uid="uid://fodv7kunauxx" path="res://shaders/ecolocalizacao.gdshader" id="5_4ib1c"]
 [ext_resource type="PackedScene" uid="uid://b5rxbguy6io7d" path="res://scenes/office_phone.tscn" id="5_oge1v"]
 [ext_resource type="PackedScene" uid="uid://caxojdrjlomgp" path="res://scenes/gerador.tscn" id="7_p8soe"]
-[ext_resource type="AudioStream" uid="uid://ctdeik0ut6ly5" path="res://assets/sounds/steps/JDSherbert - Footstep Foley SFX Pack - Footstep (Concrete - 1).wav" id="8_ugdxd"]
-[ext_resource type="AudioStream" uid="uid://bqrg5f4xagh51" path="res://assets/sounds/steps/JDSherbert - Footstep Foley SFX Pack - Footstep (Concrete - 2).wav" id="9_01o3i"]
 [ext_resource type="PackedScene" uid="uid://igb8al42cns8" path="res://scenes/porta.tscn" id="11_wetde"]
 [ext_resource type="PackedScene" uid="uid://clnjltc4t2i61" path="res://scenes/cadeira.tscn" id="12_01o3i"]
 [ext_resource type="Script" uid="uid://bp421xubx1cp2" path="res://scripts/emissor_estatico_sonar.gd" id="13_ooc2v"]
 [ext_resource type="ArrayMesh" uid="uid://cju5to5yyr03u" path="res://assets/models/chefe/wall_clock.obj" id="14_6h38i"]
 [ext_resource type="AudioStream" uid="uid://cx4ffd4ghfyft" path="res://assets/sounds/tick-1.wav" id="14_olbdh"]
 [ext_resource type="AudioStream" uid="uid://brmpb632qrsi0" path="res://assets/sounds/tick-2.wav" id="15_ddv6l"]
-[ext_resource type="PackedScene" uid="uid://dqwk3ecke6kho" path="res://scenes/martelo.tscn" id="16_efhpu"]
+[ext_resource type="PackedScene" uid="uid://dlj7v6eaydlsv" path="res://scenes/martelo.tscn" id="16_efhpu"]
 [ext_resource type="PackedScene" uid="uid://chyc7wv2boonq" path="res://scenes/fridge.tscn" id="18_p8soe"]
 [ext_resource type="PackedScene" uid="uid://2nbqj6g18l7r" path="res://scenes/vinyl_sofa.tscn" id="25_qr8tn"]
-[ext_resource type="ArrayMesh" uid="uid://3408rb0xxhrn" path="res://assets/models/copa/water_cooler.obj" id="25_vdfii"]
 [ext_resource type="PackedScene" uid="uid://dip44v06avf74" path="res://scenes/gaveta.tscn" id="27_bs373"]
 [ext_resource type="ArrayMesh" uid="uid://dm0253orpjcm2" path="res://assets/models/baias/trash_bin.obj" id="29_38led"]
 
@@ -213,25 +209,6 @@ shader_parameter/forca_quinas = 1.1
 shader_parameter/forca_silhueta = 0.85
 shader_parameter/preenchimento_base = 0.0
 
-[sub_resource type="AudioStreamMicrophone" id="AudioStreamMicrophone_62ngd"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_q3cgf"]
-render_priority = 0
-shader = ExtResource("5_4ib1c")
-shader_parameter/total_ondas_ativas = 0
-shader_parameter/sonar_pos_raio = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/sonar_dados = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/cor_onda = Color(0.85, 0.97, 1, 1)
-shader_parameter/largura_linha = 0.025
-shader_parameter/suavidade_borda = 1.2
-shader_parameter/multiplicador_rastro = 3.0
-shader_parameter/forca_quinas = 1.1
-shader_parameter/forca_silhueta = 0.85
-shader_parameter/preenchimento_base = 0.0
-
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_qr8tn"]
-points = PackedVector3Array(-0.010810594, 1.3580652, -0.09455457, -0.150897, 0.05849562, -0.1724218, 0.15046546, 0.055691075, -0.17316675, -0.16721109, -0.01111114, 0.120156504, -0.16721109, 1.277743, 0.053483315, 0.16612223, 1.3221526, 0.03125892, 0.16612223, -0.01111114, 0.120156504, -0.05607823, 1.3444271, -0.16868669, 0.010516651, 1.277743, 0.16464227, 0.15036274, 0.8808838, -0.17305033, -0.12273837, 0.65572953, 0.16464227, -0.15073714, 0.8800274, -0.1722406, 0.12164951, 0.65572953, 0.16464227, 0.099429466, 1.3444271, -0.1464253, -0.07829828, 1.3444271, 0.1423809, -0.16721109, 1.2997389, -0.05756471, -0.12273837, 0.011163294, 0.1423809, 0.07720942, 1.3444271, 0.1423809, 0.16612223, 1.277743, -0.05756471, 0.12164951, 0.011163294, 0.1423809, 0.14386956, 1.277743, 0.09793211, -0.14495842, 1.3444271, -0.1020135, -0.12273837, 1.3221526, 0.120156504, 0.07720942, 1.3221526, -0.16868669, 0.06856655, 0.60137886, 0.16587038, -0.14495842, 1.3444271, 0.07570771, 0.0712617, 1.3567152, 0.04923746, 0.14386956, 1.3221526, -0.1020135, 0.099429466, 1.277743, 0.1423809, -0.07262367, 1.359213, 0.028830003, -0.14495842, 1.277743, 0.09793211, -0.10051832, 1.3444271, -0.1464253)
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_c6i3x"]
 render_priority = 0
 shader = ExtResource("5_4ib1c")
@@ -403,51 +380,29 @@ shape = SubResource("BoxShape3D_xrvi5")
 mesh = SubResource("BoxMesh_rokrc")
 surface_material_override/0 = SubResource("ShaderMaterial_wv4d0")
 
-[node name="Player" parent="." instance=ExtResource("1_3j82l")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8491194, 0.9, 15.20495)
-
-[node name="GerenciadorSonar" type="Node" parent="." node_paths=PackedStringArray("player_referencia", "mic_player", "camera_vr") groups=["gerenciador_sonar"]]
-script = ExtResource("3_kpsi3")
-alcance_minimo = 5.0
-alcance_maximo = 20.0
-duracao_grave = 3.0
-duracao_agudo = 2.0
-limiar_microfone = 0.00499999999999999
-sensibilidade_volume = 90.0
-intervalo_entre_pulsos = 0.7
-player_referencia = NodePath("../Player")
-mic_player = NodePath("AudioStreamPlayer")
-distancia_passo = 3.0
-sons_passos = Array[AudioStream]([ExtResource("8_ugdxd"), ExtResource("9_01o3i")])
-camera_vr = NodePath("../Player")
-
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="GerenciadorSonar"]
-stream = SubResource("AudioStreamMicrophone_62ngd")
-bus = &"Microfone"
-
 [node name="cadeira2" parent="." instance=ExtResource("12_01o3i")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.8659999, 1, 11.584)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.8659999, 0.6, 11.584)
 
 [node name="cadeira3" parent="." instance=ExtResource("12_01o3i")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.866, 1, 4.3329997)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.866, 0.6, 4.3329997)
 
 [node name="cadeira4" parent="." instance=ExtResource("12_01o3i")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6.388, 1, 11.288)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6.388, 0.6, 11.288)
 
 [node name="cadeira5" parent="." instance=ExtResource("12_01o3i")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.1325288, 1, 11.422685)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.1325288, 0.6, 11.422685)
 
 [node name="cadeira6" parent="." instance=ExtResource("12_01o3i")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6.2120004, 1, 11.054)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6.2120004, 0.6, 11.054)
 
 [node name="cadeira7" parent="." instance=ExtResource("12_01o3i")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8780231, 1, 4.5659995)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8780231, 0.6, 4.5659995)
 
 [node name="cadeira8" parent="." instance=ExtResource("12_01o3i")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8350463, 1, 4.6791635)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8350463, 0.6, 4.6791635)
 
 [node name="cadeira" parent="." instance=ExtResource("12_01o3i")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.079, 1, 4.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.079, 0.6, 4.1)
 
 [node name="Porta" parent="." instance=ExtResource("11_wetde")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.238592, 1.0047749, -14.002983)
@@ -455,17 +410,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.238592, 1.0047749, -14.002
 [node name="OmniLight3D" type="OmniLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
 omni_range = 4096.0
-
-[node name="RigidBody3D" type="RigidBody3D" parent="."]
-transform = Transform3D(-7.430936e-08, 0, -1.7, 0, 1.7, 0, 1.7, 0, -7.430936e-08, 24.389816, 0.5, -1.4)
-
-[node name="WaterCooler" type="MeshInstance3D" parent="RigidBody3D"]
-mesh = ExtResource("25_vdfii")
-skeleton = NodePath("../..")
-surface_material_override/0 = SubResource("ShaderMaterial_q3cgf")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D"]
-shape = SubResource("ConvexPolygonShape3D_qr8tn")
 
 [node name="VinylSofa" parent="." instance=ExtResource("25_qr8tn")]
 transform = Transform3D(1.7, 0, 0, 0, 1.7, 0, 0, 0, 1.7, 24.325151, 0.5, 0.38889736)
@@ -516,4 +460,7 @@ transform = Transform3D(-7.430936e-08, 0, -1.7, 0, 1.7, 0, 1.7, 0, -7.430936e-08
 transform = Transform3D(-6.556708e-08, 0, -1.5, 0, 1.5, 0, 1.5, 0, -6.556708e-08, 24.419165, 0.49999964, 3.3721714)
 
 [node name="RigidBody3D3" parent="." instance=ExtResource("16_efhpu")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.336811, 1.7161179, 2.3996613)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 24.210302, 1.7161179, 2.3636737)
+
+[node name="Player" parent="." instance=ExtResource("1_3j82l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2597806, 1.2450144, 14.710357)

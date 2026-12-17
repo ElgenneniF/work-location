@@ -1,0 +1,14 @@
+[gd_scene load_steps=4 format=3 uid="uid://c27w0bs1vpn5g"]
+
+[ext_resource type="Script" uid="uid://biqv25j3o5nxy" path="res://scripts/gerenciador_sonar.gd" id="1_4lt1f"]
+[ext_resource type="AudioStream" uid="uid://ctdeik0ut6ly5" path="res://assets/sounds/steps/JDSherbert - Footstep Foley SFX Pack - Footstep (Concrete - 1).wav" id="2_rmjx4"]
+[ext_resource type="AudioStream" uid="uid://bqrg5f4xagh51" path="res://assets/sounds/steps/JDSherbert - Footstep Foley SFX Pack - Footstep (Concrete - 2).wav" id="3_ib70q"]
+
+[node name="GerenciadorSonar" type="Node" groups=["gerenciador_sonar"]]
+script = ExtResource("1_4lt1f")
+alcance_minimo = 5.0
+alcance_maximo = 20.0
+duracao_grave = 3.0
+duracao_agudo = 2.0
+distancia_passo = 3.0
+sons_passos = Array[AudioStream]([ExtResource("2_rmjx4"), ExtResource("3_ib70q")])

@@ -31,7 +31,7 @@ size = Vector3(1.2, 0.5, 1.2)
 size = Vector3(1, 2, 0.4)
 
 [node name="cadeira" type="RigidBody3D" node_paths=PackedStringArray("som_impacto")]
-collision_layer = 4
+collision_layer = 5
 physics_material_override = SubResource("PhysicsMaterial_y4jg1")
 script = ExtResource("1_wak3j")
 som_impacto = NodePath("AudioStreamPlayer3D")

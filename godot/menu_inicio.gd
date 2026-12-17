@@ -6,13 +6,8 @@ extends Control
 @export var incluir_tutorial_controles: bool = true
 @export_multiline var tutorial_vr: Array[String] = [
 	"CONTROLES — ANDAR E CÂMERA\n\nAnalógico Esquerdo: Andar na direção do olhar\nAnalógico Direito: Girar a câmera",
-	"CONTROLES — PEGAR OBJETOS\n\nQualquer um dos dois gatilhos (Frontal ou Grip): Segurar objeto\nSolte o gatilho: Largar ou arremessar",
+	"CONTROLES — PEGAR OBJETOS\n\nBotão Lateral (Grip) ou Gatilho: Segurar objeto\nSolte o botão: Largar ou arremessar",
 	"CONTROLES — ECOLOCALIZAÇÃO\n\nFale no microfone, bata palmas juntando as mãos ou bata objetos para enxergar pelo som"
-]
-@export_multiline var tutorial_pc: Array[String] = [
-	"CONTROLES — ANDAR E CÂMERA (PC)\n\nW, A, S, D: Andar\nMouse: Mexer a câmera (ESC libera o cursor)",
-	"CONTROLES — PEGAR OBJETOS (PC)\n\nClique Esquerdo ou E / Q: Segurar objeto\nRoda do Mouse: Aproximar ou afastar",
-	"CONTROLES — ECOLOCALIZAÇÃO (PC)\n\nFale no microfone, aperte Espaço ou C (palma) para emitir ondas sonoras"
 ]
 
 @export_group("Mensagens do Slider de Introdução")
@@ -42,6 +37,7 @@ extends Control
 @export var btn_proximo: Button
 
 var camera_vr: XRCamera3D
+var xr_origin: XROrigin3D
 var em_vr: bool = false
 var altura_escolhida: float = 1.65
 var ajuste_manual: float = 0.0
@@ -49,12 +45,20 @@ var slides_ativos: Array[String] = []
 var indice_mensagem: int = 0
 var tween_texto: Tween
 
+# Carregamento assíncrono do escritório
+var pre_carregando: bool = false
+var aguardando_entrar: bool = false
+var transicionando: bool = false
+var cena_pronta: PackedScene = null
+var progresso_carga: Array = []
+
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_PASS
 
 	em_vr = XRServer.primary_interface != null and XRServer.primary_interface.is_initialized()
 	camera_vr = get_tree().root.find_child("XRCamera3D", true, false) as XRCamera3D
+	xr_origin = get_tree().root.find_child("XROrigin3D", true, false) as XROrigin3D
 
 	if not painel_inicio: painel_inicio = find_child("PainelInicio", true, false) as Control
 	if not painel_altura: painel_altura = find_child("PainelAltura", true, false) as Control
@@ -81,6 +85,14 @@ func _ready() -> void:
 		btn_proximo.pressed.connect(_on_proximo_pressed)
 
 	_mostrar_etapa(painel_inicio)
+	_iniciar_carregamento_assincrono()
+
+func _iniciar_carregamento_assincrono() -> void:
+	if cena_escritorio == "" or not ResourceLoader.exists(cena_escritorio):
+		return
+	var erro: Error = ResourceLoader.load_threaded_request(cena_escritorio)
+	if erro == OK:
+		pre_carregando = true
 
 func _mapear_controles_automaticamente() -> void:
 	if not btn_jogar: btn_jogar = find_child("BtnJogar", true, false) as Button
@@ -206,6 +218,22 @@ func _process(_delta: float) -> void:
 		if label_altura_valor:
 			label_altura_valor.text = "%.2f m" % altura_escolhida
 
+	if pre_carregando:
+		var status: ResourceLoader.ThreadLoadStatus = ResourceLoader.load_threaded_get_status(cena_escritorio, progresso_carga)
+		if status == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+			if aguardando_entrar and label_mensagem and not progresso_carga.is_empty():
+				var pct: int = int(progresso_carga[0] * 100.0)
+				label_mensagem.text = "Carregando escritório... %d%%" % pct
+		elif status == ResourceLoader.THREAD_LOAD_LOADED:
+			cena_pronta = ResourceLoader.load_threaded_get(cena_escritorio) as PackedScene
+			pre_carregando = false
+			if aguardando_entrar and cena_pronta:
+				_entrar_no_escritorio()
+		elif status == ResourceLoader.THREAD_LOAD_FAILED or status == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+			pre_carregando = false
+			if aguardando_entrar:
+				_entrar_no_escritorio()
+
 func _mostrar_etapa(painel_ativo: Control) -> void:
 	if painel_inicio: painel_inicio.visible = (painel_ativo == painel_inicio)
 	if painel_altura: painel_altura.visible = (painel_ativo == painel_altura)
@@ -225,9 +253,12 @@ func _on_confirmar_altura_pressed() -> void:
 	DadosJogo.altura_real_vr = altura_escolhida
 	DadosJogo.offset_y_vr = DadosJogo.altura_alvo - altura_escolhida
 
+	if em_vr and xr_origin:
+		xr_origin.position.y = DadosJogo.offset_y_vr
+
 	slides_ativos.clear()
 	if incluir_tutorial_controles:
-		slides_ativos.append_array(tutorial_vr if em_vr else tutorial_pc)
+		slides_ativos.append_array(tutorial_vr)
 	slides_ativos.append_array(mensagens)
 
 	if slides_ativos.is_empty():
@@ -239,7 +270,7 @@ func _on_confirmar_altura_pressed() -> void:
 	_atualizar_slider()
 
 func _atualizar_slider() -> void:
-	if slides_ativos.is_empty():
+	if slides_ativos.is_empty() or aguardando_entrar or transicionando:
 		return
 
 	indice_mensagem = clampi(indice_mensagem, 0, slides_ativos.size() - 1)
@@ -263,11 +294,13 @@ func _atualizar_slider() -> void:
 		btn_proximo.text = "Começar" if ultima_mensagem else "Próximo"
 
 func _on_anterior_pressed() -> void:
-	if indice_mensagem > 0:
+	if not aguardando_entrar and not transicionando and indice_mensagem > 0:
 		indice_mensagem -= 1
 		_atualizar_slider()
 
 func _on_proximo_pressed() -> void:
+	if aguardando_entrar or transicionando:
+		return
 	if indice_mensagem < slides_ativos.size() - 1:
 		indice_mensagem += 1
 		_atualizar_slider()
@@ -275,5 +308,30 @@ func _on_proximo_pressed() -> void:
 		_iniciar_jogo()
 
 func _iniciar_jogo() -> void:
-	if cena_escritorio != "":
+	if cena_escritorio == "" or transicionando:
+		return
+
+	aguardando_entrar = true
+	if btn_proximo:
+		btn_proximo.disabled = true
+	if btn_anterior:
+		btn_anterior.disabled = true
+
+	if cena_pronta:
+		_entrar_no_escritorio()
+	else:
+		if label_mensagem:
+			label_mensagem.text = "Carregando escritório... 0%"
+		if not pre_carregando:
+			_iniciar_carregamento_assincrono()
+
+func _entrar_no_escritorio() -> void:
+	if transicionando:
+		return
+	transicionando = true
+	aguardando_entrar = false
+
+	if cena_pronta:
+		get_tree().change_scene_to_packed.call_deferred(cena_pronta)
+	else:
 		get_tree().change_scene_to_file.call_deferred(cena_escritorio)

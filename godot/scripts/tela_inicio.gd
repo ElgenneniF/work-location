@@ -7,6 +7,7 @@ var camera: XRCamera3D
 
 var maos_vr: Array[XRController3D] = []
 var raios_vr: Dictionary = {} # XRController3D -> RayCast3D
+var lasers_vr: Dictionary = {} # XRController3D -> MeshInstance3D
 var mao_apontando_atual: XRController3D = null
 
 var em_vr: bool = false
@@ -33,9 +34,6 @@ func _ready() -> void:
 
 	if camera:
 		camera.current = true
-		if not em_vr:
-			camera.position = Vector3(0.0, 1.5, 0.0)
-			camera.rotation = Vector3.ZERO
 
 	if subviewport:
 		subviewport.use_xr = false
@@ -57,7 +55,9 @@ func _ready() -> void:
 func _configurar_controles_vr() -> void:
 	maos_vr.clear()
 	raios_vr.clear()
+	lasers_vr.clear()
 
+	# Encontra automaticamente MaoDireita e MaoEsquerda dentro da instância do Player
 	for no: Node in find_children("*", "XRController3D", true, false):
 		var ctrl := no as XRController3D
 		maos_vr.append(ctrl)
@@ -78,7 +78,7 @@ func _configurar_controles_vr() -> void:
 		raios_vr[ctrl] = ray
 
 		if em_vr:
-			_criar_laser_visual_vr(ray)
+			_criar_laser_visual_vr(ctrl, ray)
 			var callback := _on_vr_button_pressed.bind(ctrl)
 			if not ctrl.button_pressed.is_connected(callback):
 				ctrl.button_pressed.connect(callback)
@@ -111,9 +111,12 @@ func _garantir_colisor_tela() -> void:
 		col.shape = box
 		corpo_tela.add_child(col)
 
-func _criar_laser_visual_vr(ray: RayCast3D) -> void:
-	if ray.get_node_or_null("LinhaLaser"):
+func _criar_laser_visual_vr(ctrl: XRController3D, ray: RayCast3D) -> void:
+	var existente := ray.get_node_or_null("LinhaLaser") as MeshInstance3D
+	if existente:
+		lasers_vr[ctrl] = existente
 		return
+
 	var laser := MeshInstance3D.new()
 	laser.name = "LinhaLaser"
 	var cilindro := CylinderMesh.new()
@@ -130,21 +133,35 @@ func _criar_laser_visual_vr(ray: RayCast3D) -> void:
 	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	laser.material_override = mat
 	ray.add_child(laser)
+	lasers_vr[ctrl] = laser
+
+func _mao_esta_segurando(ctrl: XRController3D) -> bool:
+	if ctrl.has_method("obter_objeto_segurado"):
+		return ctrl.obter_objeto_segurado() != null
+	return false
 
 func _process(_delta: float) -> void:
 	if not em_vr:
 		return
 
-	# Mantém a mão ativa se ela ainda estiver apontando para o painel
-	if is_instance_valid(mao_apontando_atual) and raios_vr.has(mao_apontando_atual):
-		var ray_atual: RayCast3D = raios_vr[mao_apontando_atual]
-		if ray_atual.is_colliding() and ray_atual.get_collider() == corpo_tela:
+	# Atualiza visibilidade do laser: oculta quando a mão está segurando um objeto de teste
+	for ctrl: XRController3D in maos_vr:
+		var laser := lasers_vr.get(ctrl) as MeshInstance3D
+		if laser:
+			laser.visible = not _mao_esta_segurando(ctrl)
+
+	# Mantém a mão ativa se ela ainda estiver apontando e com a mão livre
+	if is_instance_valid(mao_apontando_atual) and not _mao_esta_segurando(mao_apontando_atual) and raios_vr.has(mao_apontando_atual):
+		var ray_atual := raios_vr[mao_apontando_atual] as RayCast3D
+		if ray_atual and ray_atual.is_colliding() and ray_atual.get_collider() == corpo_tela:
 			_enviar_hover(ray_atual.get_collision_point())
 			return
 
-	# Caso contrário, verifica se alguma das duas mãos está apontando para o painel
+	# Caso contrário, verifica se alguma das duas mãos livres está apontando para o painel
 	for ctrl: XRController3D in maos_vr:
-		var ray: RayCast3D = raios_vr.get(ctrl)
+		if _mao_esta_segurando(ctrl):
+			continue
+		var ray := raios_vr.get(ctrl) as RayCast3D
 		if ray and ray.is_colliding() and ray.get_collider() == corpo_tela:
 			mao_apontando_atual = ctrl
 			_enviar_hover(ray.get_collision_point())
@@ -170,11 +187,12 @@ func _input(event: InputEvent) -> void:
 			_enviar_clique(ponto)
 
 func _on_vr_button_pressed(botao: String, ctrl: XRController3D) -> void:
-	# Aceita tanto o gatilho frontal (trigger_click) quanto o gatilho lateral (grip_click)
 	if botao != "trigger_click" and botao != "grip_click" and botao != "primary_click":
 		return
+	if _mao_esta_segurando(ctrl):
+		return
 
-	var ray: RayCast3D = raios_vr.get(ctrl)
+	var ray := raios_vr.get(ctrl) as RayCast3D
 	if ray and ray.is_colliding() and ray.get_collider() == corpo_tela:
 		mao_apontando_atual = ctrl
 		_enviar_clique(ray.get_collision_point())

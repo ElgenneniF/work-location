@@ -1,4 +1,5 @@
-extends RigidBody3D
+@tool
+extends XRToolsPickable
 
 @export_group("Configuração de Impacto")
 @export var velocidade_minima_impacto: float = 0.45
@@ -19,6 +20,11 @@ var colisor_principal: CollisionShape3D
 var estava_colidindo_segurado: bool = false
 
 func _ready() -> void:
+	super._ready() # Obrigatório no Godot 4 para ativar o agarre do XRToolsPickable
+
+	picked_up.connect(func(_pickable: Node) -> void: esta_segurado = true)
+	dropped.connect(func(_pickable: Node) -> void: esta_segurado = false)
+
 	contact_monitor = true
 	max_contacts_reported = 4
 	if not body_entered.is_connected(_on_body_entered):
@@ -50,7 +56,7 @@ func _physics_process(delta: float) -> void:
 			velocidade_real = move_toward(velocidade_real, vel_frame, 18.0 * delta)
 	pos_anterior_fisica = global_position
 
-	# Detecta batidas em paredes, chão e móveis enquanto o objeto está congelado na mão
+	# Detecta batidas em paredes, chão e móveis enquanto o objeto está segurado na mão
 	if esta_segurado:
 		_verificar_colisao_segurado()
 	else:
